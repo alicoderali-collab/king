@@ -1,0 +1,3382 @@
+/* ============================================================
+   ⚔️ BATTLE OF KINGS - style.css (v14 - MASTER FINAL)
+   ============================================================ */
+
+@font-face {
+  font-family: 'PersianFont';
+  src: url('ghost/font_persian.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EnglishFont';
+  src: url('ghost/font_english.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --gold: #f5c66b;
+  --line: rgba(255, 220, 150, .32);
+  --text: #fff4dc;
+  --glass-bg: rgba(10, 16, 20, 0.75);
+  --glass-border: rgba(245, 198, 107, 0.45);
+  --font-persian: 'PersianFont', 'Lalezar', Tahoma, Arial, sans-serif;
+  --font-english: 'EnglishFont', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; opacity: 0.7; }
+::-webkit-scrollbar-thumb:hover { background: #fff2c8; }
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 30%, #1d3238, #0c151b 70%), #0c151b;
+  color: var(--text);
+  font-family: var(--font-persian);
+  display: flex; flex-direction: column;
+  overflow: hidden; height: 100dvh;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none; touch-action: manipulation;
+}
+
+.building, .nav button, .btn-upgrade, .btn-close-full, .p-btn, .player-profile, .btn-recruit, .btn-action, .btn-craft, .btn-speedup, .btn-inv, .btn-buy, .qty-btn, .speedup-card, .unit-card, .shop-card, .mission-card {
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.building:active, .nav button:active, .btn-upgrade:active, .btn-close-full:active, .p-btn:active, .player-profile:active, .btn-recruit:active, .btn-action:active, .btn-craft:active, .btn-speedup:active, .btn-inv:active, .btn-buy:active, .qty-btn:active {
+  transform: scale(0.94); filter: brightness(1.3) drop-shadow(0 0 15px var(--gold)); box-shadow: 0 0 20px rgba(245, 198, 107, 0.4);
+}
+
+.brand { text-align: center; padding: calc(10px + env(safe-area-inset-top)) 0 6px; flex: 0 0 auto; }
+.brand .en {
+  font-family: var(--font-english);
+  font-size: clamp(14px, 4.5vw, 20px); font-weight: 900; letter-spacing: 2px;
+  background: linear-gradient(180deg, #fff2c8, #f5c66b 55%, #b98a2e);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.6));
+}
+.brand .fa { font-size: 11px; color: #d9c89a; margin-top: 2px; font-family: var(--font-persian); }
+
+.player-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: linear-gradient(180deg, #14232a, #0b1418); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); flex: 0 0 auto; width: 100%; margin-top: 3px; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
+.commander-name { font-family: var(--font-persian); font-size: 14px; display: flex; flex-direction: column; white-space: nowrap; }
+.commander-name span { font-family: var(--font-persian); font-size: 10px; color: #b9c4ca; }
+.player-profile { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px; border-radius: 10px; }
+.profile-avatar { width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--gold); object-fit: cover; background: #26363a; box-shadow: 0 0 12px rgba(245,198,107,.55); }
+.level-badge { background: linear-gradient(180deg, #b68b3c, #8a6829); color: #000; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px solid #d4af37; font-family: var(--font-persian); }
+.power-badge { background: #1f2f35; color: var(--gold); border: 1px solid var(--line); font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; display: flex; align-items: center; gap: 3px; font-family: var(--font-persian); }
+.btn-inv { position: relative; background: #26363a; border: 1px solid var(--gold); color: var(--gold); width: 38px; height: 38px; border-radius: 8px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.btn-inv.cheat { background: #2e7d32; border-color: #8bc34a; color: #fff; }
+#level-chest-btn { background: linear-gradient(180deg, #e91e63, #c2185b) !important; border-color: #ff80ab !important; color: #fff !important; box-shadow: 0 0 10px rgba(233, 30, 99, 0.6); animation: pulseChest 1.5s infinite alternate; }
+@keyframes pulseChest { from { transform: scale(1); box-shadow: 0 0 8px rgba(233, 30, 99, 0.5); } to { transform: scale(1.06); box-shadow: 0 0 18px rgba(233, 30, 99, 0.9); } }
+#level-chest-btn .badge { font-family: var(--font-persian); font-size: 10px; font-weight: bold; min-width: 16px; height: 16px; line-height: 14px; text-align: center; padding: 0 3px; border-radius: 8px; border: 1px solid #fff; }
+
+.xp-bar-container { position: relative; height: 16px; background: #0a1418; border-bottom: 1px solid var(--line); overflow: hidden; flex: 0 0 auto; }
+.xp-bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899); width: 0%; transition: width .5s ease; box-shadow: 0 0 10px rgba(168,85,247,0.5); background-size: 200% 100%; animation: xpShimmer 3s linear infinite; }
+@keyframes xpShimmer { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+.xp-bar-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: #fff; text-shadow: 1px 1px 2px #000; font-family: var(--font-persian); }
+
+.resource-bar { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; background: linear-gradient(180deg, #16252b, #0f1a1f); padding: 7px 6px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: bold; flex: 0 0 auto; gap: 6px; font-family: var(--font-persian); }
+.res-item { display: flex; align-items: center; gap: 3px; background: rgba(0,0,0,.35); border: 1px solid rgba(245,198,107,.25); border-radius: 20px; padding: 4px 10px 4px 6px; box-shadow: inset 0 1px 2px rgba(255,255,255,.06); }
+.res-item span { color: var(--text); }
+.res-item img { width: 20px !important; height: 20px !important; object-fit: contain; }
+.res-item .ico { font-size: 18px; }
+
+.stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 10px 8px; }
+.map { position: relative; width: min(100%, max(240px, calc(100dvh - 320px))); aspect-ratio: 1/1; border-radius: 20px; overflow: visible; touch-action: none; }
+.map::before { content: ""; position: absolute; inset: 0; background-image: url('ghost/maps.png'); background-size: cover; background-position: center; border: 3px solid #b39658; border-radius: 20px; box-shadow: inset 0 0 30px #0c1a14, 0 10px 25px rgba(0,0,0,.55), 0 0 0 1px #e5c98822; z-index: 0; }
+.map::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.45)); z-index: 8; border-radius: 20px; }
+.building { position: absolute; height: auto; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.65)); cursor: pointer; z-index: 5; }
+.castle { top: 22.6%; left: 32.1%; width: 32%; max-width: 180px; }
+.farm { top: 29.5%; left: 3.4%; width: 25%; }
+.mine { top: 12%; left: 8%; width: 20%; }
+.barracks { bottom: 16%; left: 38%; width: 33%; }
+.academy { top: 5%; left: 37.5%; width: 22%; }
+.hospital { top: 35.4%; left: 69.3%; width: 22%; }
+.watchtower { top: 49.6%; left: 71.8%; width: 20%; z-index: 5; }
+.lumber { top: 15.6%; left: 67.7%; width: 26%; }
+.smith { top: 51%; left: 9%; width: 26%; }
+.building.wall { filter: sepia(1) hue-rotate(180deg) saturate(2) drop-shadow(0 6px 10px rgba(0,0,0,.65)); }
+
+.notif-icon { position: absolute; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,.5); z-index: 15; pointer-events: none; transform: translate(-50%, -50%); animation: floatNotif 2s infinite alternate ease-in-out; }
+.notif-icon[data-cls="hospital"] { transform: translate(-50%, -50%) translate(-15px, 15px); }
+@keyframes floatNotif { from { margin-top: 0px; } to { margin-top: -4px; } }
+@keyframes floatUpFade { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-60px) scale(1.5); } }
+.floating-icon { position: absolute; font-size: 26px; pointer-events: none; z-index: 100; animation: floatUpFade 2s ease-out forwards; filter: drop-shadow(0 0 5px var(--gold)); will-change: transform, opacity; }
+
+.nav { flex: 0 0 auto; display: flex; justify-content: space-around; gap: 2px; background: linear-gradient(180deg, #14232a, #0b1418); border-top: 1px solid var(--line); padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); z-index: 55; box-shadow: 0 -4px 14px rgba(0,0,0,.5); }
+.nav button { flex: 1; border: 0; border-radius: 10px; background: transparent; color: #c9d1ca; padding: 6px 1px; font-size: 10px; font-family: var(--font-persian); cursor: pointer; white-space: nowrap; position: relative; }
+.nav button.active { background: linear-gradient(180deg, #4d6a4f, #2f432f); color: #ffdf91; box-shadow: 0 0 12px rgba(245,198,107,.35), inset 0 1px 0 rgba(255,255,255,.2); }
+.nav button.battle-active { background: linear-gradient(180deg, #e53935, #b71c1c) !important; color: #fff !important; animation: pulseBattle 1s infinite alternate; }
+@keyframes pulseBattle { from { box-shadow: 0 0 5px #ff5252; } to { box-shadow: 0 0 20px #ff5252, inset 0 0 10px rgba(255,255,255,0.5); } }
+.nicon { display: block; font-size: 16px; margin-bottom: 2px; }
+
+/* 🌅 لودینگ بخش‌ها (v161) — بدون سایهٔ سیاهِ تمام‌صفحه:
+   لایهٔ لودینگ شفاف است (بازی دیده می‌شود و کاربر لذت می‌برد) ولی کلیک‌ها
+   را تا پایان لودینگ قفل می‌کند؛ در مرکز فقط یک «پورتال» کوچکِ زیبا با
+   تصویر بخش، متن و نوار پیشرفت دیده می‌شود.
+   جهت حرکت نوار (درخواست کاربر): از راست به چپ پر می‌شود. */
+#loadingScreen { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: transparent; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+#loadingScreen.show { opacity: 1; pointer-events: auto; }
+.loading-portal {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: min(72vw, 310px); padding: 12px 12px 14px;
+  background: linear-gradient(180deg, rgba(14,22,28,.94), rgba(8,14,18,.94));
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.55), 0 0 26px rgba(245,198,107,.30), inset 0 1px 0 rgba(255,244,210,.14);
+}
+.loading-portal-img {
+  width: 100%; height: clamp(120px, 26vh, 190px);
+  border-radius: 12px; overflow: hidden;
+  background-color: #0a1014; background-size: cover; background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(245,198,107,.35), inset 0 0 22px rgba(0,0,0,.45);
+}
+.loading-text {
+  font-family: var(--font-persian); font-size: 19px; font-weight: 700;
+  color: #FFF4D2; letter-spacing: .5px; text-align: center; padding: 0 6px;
+  margin-top: 11px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 16px rgba(255,226,150,.55);
+  animation: loadingTextGlow 2.6s ease-in-out infinite alternate;
+}
+@keyframes loadingTextGlow {
+  from { text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 14px rgba(255,226,150,.5), 0 0 26px rgba(245,198,107,.25); }
+  to   { text-shadow: 0 2px 10px rgba(0,0,0,.9), 0 0 20px rgba(255,236,180,.8), 0 0 40px rgba(245,198,107,.45); }
+}
+@media (max-width: 380px) { .loading-text { font-size: 17px; } }
+.loading-bar-container { margin-top: 10px; width: 84%; height: 8px; background: rgba(255,244,210,.16); border: 1px solid rgba(255,244,210,.4); border-radius: 999px; overflow: hidden; }
+.loading-bar { height: 100%; width: 100%; transform: scaleX(0); transform-origin: right center; background: linear-gradient(270deg, var(--gold), #ffe08a); will-change: transform; }
+@keyframes fillBar { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+
+.full-modal { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.full-modal.show { opacity: 1; pointer-events: auto; }
+.modal-header { position: relative; padding: calc(15px + env(safe-area-inset-top)) 15px 15px; display: flex; align-items: center; min-height: 90px; background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 0 0 20px 20px; margin: 0 10px; border: 1px solid var(--glass-border); border-top: none; box-shadow: 0 6px 18px rgba(0,0,0,.55), inset 0 0 0 3px rgba(0,0,0,.35), inset 0 0 0 4px rgba(245,198,107,.18); }
+.full-modal.show .modal-header { animation: modalHeaderSlide 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.full-modal.show .modal-body { animation: modalBodyFade 0.3s ease 0.08s both; }
+@keyframes modalHeaderSlide { from { transform: translateY(-40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes modalBodyFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.modal-img-container { position: absolute; top: calc(15px + env(safe-area-inset-top)); left: 15px; width: 70px; height: 70px; background: radial-gradient(circle, #2a3c44, #0c151b); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 25px rgba(0,0,0,.6); z-index: 2; }
+.modal-img { width: 85%; height: 85%; object-fit: contain; }
+.modal-icon { font-size: 35px; }
+.modal-title { font-family: var(--font-persian); font-size: clamp(20px, 6vw, 28px); margin: 0; width: 100%; text-align: right; padding-right: 10px; padding-left: 90px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(180deg, #fff0c2, #f5c66b 60%, #c8963a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 3px #000); }
+.modal-body { flex: 1; padding: 10px 5px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; color: #fff; font-size: 14px; text-align: center; margin: 0; overflow-y: auto; font-family: var(--font-persian); }
+.modal-footer { padding: 15px; padding-bottom: calc(15px + env(safe-area-inset-bottom)); display: flex; justify-content: center; background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); margin: 0 10px 10px; border-radius: 20px; border: 1px solid var(--glass-border); border-bottom: none; box-shadow: 0 -5px 15px rgba(0,0,0,.5); }
+
+.btn-action, .btn-craft, .btn-recruit, .btn-close-full, .btn-upgrade, .btn-speedup, .btn-fight, .btn-rematch, .btn-buy {
+  position: relative; overflow: hidden; text-shadow: 0 1px 0 rgba(0,0,0,.35);
+  box-shadow: 0 4px 0 rgba(0,0,0,.35), 0 8px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35);
+  border-radius: 10px; font-family: var(--font-persian); font-weight: bold; cursor: pointer; border: none;
+}
+.btn-action::before, .btn-upgrade::before, .btn-buy::before, .btn-recruit::before, .btn-craft::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transition: left 0.6s ease; pointer-events: none;
+}
+.btn-action:hover::before, .btn-upgrade:hover::before, .btn-buy:hover::before, .btn-recruit:hover::before, .btn-craft:hover::before { left: 100%; }
+
+.btn-action { background: linear-gradient(180deg, #b68b3c, #8a6829); color: #000; font-size: 15px; padding: 12px; border: 1px solid #d4af37; width: 100%; margin-top: 10px; }
+.btn-action:disabled { background: rgba(85,85,85,.9); color: #aaa; cursor: not-allowed; border-color: #333; box-shadow: none; }
+.btn-close-full { background: linear-gradient(180deg, #b68b3c, #8a6829); color: #000; font-size: 14px; padding: 10px 25px; border-radius: 30px; border: 1px solid #d4af37; width: 100%; max-width: 250px; }
+.btn-upgrade { background: linear-gradient(180deg, #4caf50, #2e7d32); color: #fff; padding: 12px; font-size: 15px; width: 100%; }
+.btn-upgrade:disabled { background: rgba(85,85,85,.9); color: #aaa; cursor: not-allowed; box-shadow: none; }
+.btn-craft { background: linear-gradient(180deg, #b68b3c, #8a6829); color: #000; font-size: 13px; padding: 8px 15px; border: 1px solid #d4af37; }
+.btn-recruit { background: linear-gradient(180deg, #b68b3c, #8a6829); color: #000; font-size: 12px; padding: 8px 12px; border: 1px solid #d4af37; }
+.btn-recruit:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+.btn-buy { background: linear-gradient(180deg, #4caf50, #2e7d32); color: #fff; padding: 10px 18px; font-size: 14px; }
+.btn-buy:disabled { background: #444; color: #888; cursor: not-allowed; box-shadow: none; }
+
+.upgrade-section, .farm-ui, .recruit-section, .smith-ui, .lumber-ui { width: 100%; max-width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 5px 0 10px; background: linear-gradient(180deg, rgba(22,36,42,.82), rgba(10,16,20,.86)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 12px; border-radius: 12px; border: 1px solid rgba(245,198,107,.45); box-shadow: 0 6px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.07); }
+.level-text { font-size: 17px; color: var(--gold); font-family: var(--font-persian); margin-bottom: 2px; }
+.cost-box { background: rgba(0,0,0,.5); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.cost-item { display: flex; align-items: center; gap: 2px; font-size: 14px; color: #fff; font-family: var(--font-persian); }
+.cost-item img { width: 22px; height: 22px; object-fit: contain; }
+
+.progress-container { width: 100%; height: 22px; background: rgba(0,0,0,.6); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); margin: 10px 0; position: relative; box-shadow: inset 0 2px 5px rgba(0,0,0,.6); }
+.progress-bar { height: 100%; background: linear-gradient(90deg, #2e7d32, #7cb342, #c5e1a5); width: 0%; transition: width .5s linear; box-shadow: 0 0 10px rgba(139,195,74,.6); position: relative; overflow: hidden; }
+.progress-bar::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.3), transparent); pointer-events: none; }
+.progress-text { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: #fff; text-shadow: 1px 1px 2px #000; font-family: var(--font-persian); }
+.farm-stats { display: flex; justify-content: space-around; width: 100%; padding: 10px; background: rgba(0,0,0,.4); border-radius: 10px; border: 1px solid rgba(255,255,255,.1); font-size: 14px; margin-bottom: 10px; color: var(--gold); flex-wrap: wrap; gap: 4px; font-family: var(--font-persian); }
+.farm-stats img { width: 20px; height: 20px; object-fit: contain; }
+
+.craft-item, .unit-card, .shop-card, .mission-card { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,.5)); padding: 10px; border-radius: 12px; border: 1px solid rgba(245,198,107,.22); margin-bottom: 8px; box-shadow: 0 4px 10px rgba(0,0,0,.3); font-family: var(--font-persian); }
+.craft-item:hover, .unit-card:hover, .shop-card:hover, .mission-card:hover { border-color: var(--gold); background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(0,0,0,.6)); transform: translateX(-4px) scale(1.01); box-shadow: 0 8px 25px rgba(245,198,107,0.35); }
+.craft-info, .unit-info { display: flex; flex-direction: column; text-align: right; flex: 1; }
+.craft-name, .unit-name { font-family: var(--font-persian); color: var(--gold); font-size: 16px; }
+.craft-costs, .unit-stats { font-size: 11px; color: #ccc; margin-top: 3px; font-family: var(--font-persian); }
+.craft-time { font-size: 11px; color: #8bc34a; margin-top: 2px; font-family: var(--font-persian); }
+.unit-img { width: 60px; height: 60px; object-fit: contain; border-radius: 8px; background: #1a252b; border: 1px solid #b39658; box-shadow: 0 0 10px rgba(245,198,107,.3); }
+.unit-cost { font-size: 12px; color: #e5d5b2; display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; font-family: var(--font-persian); }
+.unit-cost img { width: 20px; height: 20px; object-fit: contain; }
+
+#quantityModal { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.85); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+#quantityModal.show { opacity: 1; pointer-events: auto; }
+.qty-box { background: #1a252b; border: 2px solid var(--gold); border-radius: 15px; padding: 20px; width: 90%; max-width: 350px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.8); font-family: var(--font-persian); }
+.qty-title { font-family: var(--font-persian); font-size: 22px; color: var(--gold); margin-bottom: 15px; }
+.qty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 15px; }
+.qty-btn { background: #26363a; color: #fff; border: 1px solid #555; border-radius: 8px; padding: 10px; font-weight: bold; cursor: pointer; font-family: var(--font-persian); }
+.qty-btn.selected { background: var(--gold); color: #000; border-color: #fff; box-shadow: 0 0 10px var(--gold); }
+.qty-btn:disabled { opacity: .3; cursor: not-allowed; }
+.qty-details { font-size: 13px; color: #ccc; margin-bottom: 15px; line-height: 1.6; display: none; background: rgba(0,0,0,.4); padding: 10px; border-radius: 8px; text-align: right; font-family: var(--font-persian); }
+.qty-actions { display: flex; gap: 10px; }
+.qty-actions button { flex: 1; padding: 10px; border-radius: 8px; font-family: var(--font-persian); font-weight: bold; cursor: pointer; border: none; }
+.btn-confirm { background: #4caf50; color: #fff; }
+.btn-confirm:disabled { background: #555; cursor: not-allowed; }
+.btn-cancel { background: #a84b4b; color: #fff; }
+
+.profile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; font-family: var(--font-persian); }
+.profile-card { background: linear-gradient(145deg, #1f2f35, #0c151b); border: 1px solid var(--line); border-radius: 15px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; }
+.profile-card.selected { border: 2px solid #4caf50; box-shadow: 0 0 15px rgba(76,175,80,.4); }
+.profile-card img { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #b39658; object-fit: cover; margin-bottom: 8px; background: #1a2930; }
+.profile-card .p-name { font-family: var(--font-persian); font-size: 16px; color: var(--gold); margin-bottom: 4px; }
+.profile-card .p-price { font-size: 12px; color: #b9c4ca; margin-bottom: 8px; font-family: var(--font-persian); }
+.profile-card .p-btn { background: #b68b3c; color: #000; border: none; border-radius: 6px; padding: 5px 10px; font-family: var(--font-persian); font-weight: bold; font-size: 12px; cursor: pointer; width: 90%; }
+.profile-card .p-btn.owned { background: #3a4c3b; color: #ffdf91; }
+.profile-card .p-btn.selected-btn { background: #4caf50; color: #fff; cursor: default; }
+.profile-card .p-btn:disabled { background: #555; color: #999; cursor: not-allowed; }
+
+#inventoryModal { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.9); backdrop-filter: blur(5px); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; font-family: var(--font-persian); }
+#inventoryModal.show { opacity: 1; pointer-events: auto; }
+.inv-box { background: #1a252b; border: 2px solid var(--gold); border-radius: 15px; padding: 20px; width: 90%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,.8); display: flex; flex-direction: column; max-height: 80vh; }
+.inv-title { font-family: var(--font-persian); font-size: 22px; color: var(--gold); margin-bottom: 15px; text-align: center; }
+.inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; overflow-y: auto; padding: 5px; margin-bottom: 15px; }
+.inv-item { background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 8px 5px; font-size: 12px; text-align: center; font-family: var(--font-persian); }
+.inv-item img { width: 24px; height: 24px; object-fit: contain; display: block; margin: 0 auto 3px; }
+.inv-item b { display: block; font-size: 14px; color: var(--gold); margin-top: 3px; }
+.inv-actions { display: flex; gap: 10px; justify-content: center; }
+.btn-debug { background: #8bc34a; color: #000; font-family: var(--font-persian); font-weight: bold; padding: 10px 15px; border-radius: 8px; cursor: pointer; border: none; }
+.btn-close-inv { background: #a84b4b; color: #fff; font-family: var(--font-persian); font-weight: bold; padding: 10px 15px; border-radius: 8px; cursor: pointer; border: none; }
+
+#toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #26363a; color: var(--gold); border: 1px solid var(--gold); padding: 10px 20px; border-radius: 30px; font-size: 13px; font-weight: bold; z-index: 10000; opacity: 0; transition: all .3s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; box-shadow: 0 5px 15px rgba(0,0,0,.5); max-width: 90%; text-align: center; font-family: var(--font-persian); }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(-8px) scale(1.02); box-shadow: 0 8px 24px rgba(245,198,107,0.4); }
+#toast.error { border-color: #ff5252; color: #ff5252; background: #3a0a0a; }
+
+.vs-screen { position: fixed; inset: 0; z-index: 2500; direction: ltr; background: #0a1014; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+.vs-screen.show { opacity: 1; pointer-events: auto; }
+.vs-half { position: absolute; inset: 0; }
+.vs-half.blue { inset: 0 50% 0 0; background: radial-gradient(circle at 55% 30%, #1b5d7a, #0a2a3a 75%); }
+.vs-half.red { inset: 0 0 0 50%; background: radial-gradient(circle at 45% 30%, #8a1c3c, #3a0a1a 75%); }
+.vs-line { position: absolute; top: 0; bottom: 0; left: calc(50% - 2px); width: 4px; background: linear-gradient(180deg, #ffe29a, #f5c66b, #ffe29a); box-shadow: 0 0 18px 4px rgba(245,198,107,.8), 0 0 50px 10px rgba(245,198,107,.35); animation: lineFlash 1.6s ease-in-out infinite alternate; }
+@keyframes lineFlash { from { opacity: .75; } to { opacity: 1; } }
+.vs-content { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; }
+.vs-title { direction: rtl; text-align: center; padding: calc(16px + env(safe-area-inset-top)) 10px 0; font-family: var(--font-persian); font-size: clamp(20px, 6vw, 30px); color: var(--gold); text-shadow: 0 4px 15px #000; }
+.vs-arena { flex: 1; position: relative; display: flex; align-items: center; padding: 8vh 10px 0; gap: 8px; }
+.vs-side { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.vs-side.player { animation: slideInL .55s cubic-bezier(.2,.9,.3,1.2) both; }
+.vs-side.enemy { animation: slideInR .55s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes slideInL { from { transform: translateX(-120%); opacity: 0; } }
+@keyframes slideInR { from { transform: translateX(120%); opacity: 0; } }
+.vs-portrait-wrap { position: relative; width: clamp(92px, 30vw, 150px); aspect-ratio: 1; }
+.vs-portrait { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid #fff; background: #1a2930; }
+.vs-side.player .vs-portrait { border-color: #00ccff; box-shadow: 0 0 30px rgba(0,204,255,.55); }
+.vs-side.enemy .vs-portrait { border-color: #ff0055; box-shadow: 0 0 30px rgba(255,0,85,.55); }
+.vs-badge { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); direction: rtl; white-space: nowrap; background: #b68b3c; color: #000; font-size: 11px; font-weight: bold; padding: 2px 9px; border-radius: 10px; border: 2px solid #fff; font-family: var(--font-persian); }
+.vs-name { direction: rtl; margin-top: 6px; font-family: var(--font-persian); font-size: clamp(16px, 4.6vw, 24px); color: #fff; text-shadow: 0 2px 8px #000; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-side.player .vs-name { color: #a8e6ff; }
+.vs-side.enemy .vs-name { color: #ffb3c1; }
+.vs-chip { direction: rtl; font-size: clamp(10px, 2.8vw, 13px); color: #eee; background: rgba(0,0,0,.55); padding: 4px 10px; border-radius: 20px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-persian); }
+.vs-center { position: absolute; left: 50%; top: 12%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 3; pointer-events: none; animation: vsIn .6s cubic-bezier(.2,1.4,.4,1); }
+@keyframes vsIn { from { transform: translateX(-50%) scale(3); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+.vs-text { font-family: var(--font-english); font-size: clamp(44px, 14vw, 84px); line-height: 1; color: #fff; -webkit-text-stroke: 3px #000; text-shadow: 0 0 20px var(--gold), 0 0 40px rgba(245,198,107,.6); }
+.vs-timer { margin-top: 8px; font-family: var(--font-persian); font-size: clamp(16px, 4.6vw, 24px); color: #fff; background: rgba(0,0,0,.65); padding: 3px 14px; border-radius: 20px; border: 1px solid var(--gold); }
+.vs-info { direction: rtl; padding: 0 18px 8px; text-align: center; }
+.vs-bar { height: 12px; border-radius: 8px; overflow: hidden; background: #ff0055; border: 1px solid rgba(255,255,255,.3); }
+.vs-bar>div { height: 100%; background: #00ccff; }
+.vs-hint { margin-top: 8px; font-size: 13px; color: #eee; text-shadow: 0 1px 4px #000; font-family: var(--font-persian); }
+.vs-actions { direction: rtl; padding: 8px 15px calc(20px + env(safe-area-inset-bottom)); display: flex; gap: 10px; justify-content: center; }
+.vs-actions button { flex: 1; max-width: 200px; padding: 14px; border-radius: 12px; font-family: var(--font-persian); font-weight: bold; font-size: 16px; cursor: pointer; border: none; }
+.btn-fight { background: linear-gradient(180deg, #e53935, #b71c1c); color: #fff; border: 1px solid #ff8a80; }
+.btn-fight:disabled { background: #555; border-color: #777; cursor: not-allowed; }
+.btn-retreat { background: #333; color: #ccc; border: 1px solid #666; }
+
+.result-screen { position: fixed; inset: 0; z-index: 2600; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity .4s ease; overflow: hidden; }
+.result-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; padding: calc(16px + env(safe-area-inset-top)) 20px 12px; display: flex; flex-direction: column; align-items: center; }
+.result-scroll > * { flex-shrink: 0; }
+.result-screen.show { opacity: 1; pointer-events: auto; }
+.result-screen.victory { background: radial-gradient(circle at 50% 20%, #1a3a1a, #0a1014 80%); }
+.result-screen.defeat { background: radial-gradient(circle at 50% 20%, #3a0a0a, #0a1014 80%); }
+.result-banner { font-family: var(--font-persian); font-size: clamp(36px, 10vw, 64px); margin: 10px 0; text-shadow: 0 5px 20px #000; filter: drop-shadow(0 0 18px currentColor); }
+.result-screen.victory .result-banner { color: #ffd700; }
+.result-screen.defeat .result-banner { color: #ff5252; }
+.result-sub { font-size: 13px; color: #ccc; margin-bottom: 14px; font-family: var(--font-persian); }
+.result-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; max-width: 400px; margin-bottom: 12px; }
+.stat-card { background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.15); border-radius: 12px; padding: 10px; text-align: center; }
+.stat-label { font-size: 11px; color: #aaa; margin-bottom: 4px; font-family: var(--font-persian); }
+.stat-value { font-family: var(--font-persian); font-size: 18px; color: var(--gold); }
+.result-box { background: rgba(0,0,0,.5); border: 1px solid var(--gold); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; text-align: center; width: 100%; max-width: 400px; font-family: var(--font-persian); }
+.result-box .box-title { font-size: 12px; color: #aaa; margin-bottom: 6px; font-family: var(--font-persian); }
+.result-box .box-items { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 15px; font-weight: bold; font-family: var(--font-persian); align-items: center; }
+.result-box .box-items img { width: 24px; height: 24px; object-fit: contain; }
+.result-actions { flex: 0 0 auto; display: flex; gap: 10px; width: 100%; max-width: 440px; margin: 0 auto; padding: 10px 20px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, rgba(0,0,0,.6) 40%); position: relative; z-index: 5; }
+.result-actions button { flex: 1; padding: 14px; border-radius: 12px; font-family: var(--font-persian); font-weight: bold; font-size: 15px; cursor: pointer; border: none; }
+.btn-rematch { background: linear-gradient(180deg, #4caf50, #2e7d32); color: #fff; }
+.btn-rematch:disabled { background: #555; color: #aaa; cursor: not-allowed; }
+.btn-result-close { background: #333; color: #ccc; border: 1px solid #666; }
+
+.mission-badge { position: absolute; top: -6px; right: -6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #f44336; color: #fff; font-size: 10px; font-weight: bold; display: none; align-items: center; justify-content: center; border: 1px solid #fff; font-family: var(--font-persian); }
+.mission-badge.show { display: flex; }
+.mission-note { font-size: 12px; color: #ccc; margin-bottom: 10px; font-family: var(--font-persian); }
+.mission-card { display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 8px; text-align: right; }
+.mission-card.done { border-color: #4caf50; box-shadow: 0 0 10px rgba(76,175,80,.3); animation: missionPulse 2s ease-in-out infinite; }
+@keyframes missionPulse { 0%, 100% { box-shadow: 0 0 10px rgba(76,175,80,0.3); } 50% { box-shadow: 0 0 20px rgba(76,175,80,0.7); } }
+.mission-card.claimed { opacity: .55; }
+.mission-icon { font-size: 26px; width: 36px; text-align: center; flex: 0 0 36px; }
+.mission-info { flex: 1; min-width: 0; }
+.mission-title { font-size: 13px; color: #fff; font-family: var(--font-persian); }
+.mission-reward { font-size: 12px; color: var(--gold); margin-top: 2px; font-family: var(--font-persian); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.mission-reward img { width: 20px; height: 20px; object-fit: contain; }
+.mission-bar { height: 8px; background: rgba(0,0,0,.6); border-radius: 6px; overflow: hidden; margin-top: 6px; border: 1px solid rgba(255,255,255,.15); }
+.mission-bar>div { height: 100%; width: 0%; background: linear-gradient(90deg, #2e7d32, #7cb342); }
+
+.shop-header { width: 100%; margin-bottom: 15px; font-family: var(--font-persian); }
+.shop-balance { display: flex; justify-content: center; gap: 25px; font-family: var(--font-persian); font-size: 18px; color: var(--gold); margin-bottom: 12px; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 12px; border: 1px solid rgba(245,198,107,0.3); box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+.shop-balance img { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin-left: 3px; }
+.shop-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 5px; }
+.shop-tab { flex: 1; background: #1f2f35; color: #ccc; border: 1px solid #444; border-radius: 10px; padding: 10px 5px; font-family: var(--font-persian); font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap; transition: all 0.2s; text-align: center; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.shop-tab img { width: 20px; height: 20px; object-fit: contain; }
+.shop-tab.active { background: linear-gradient(180deg, #b68b3c, #8a6829); color: #000; border-color: var(--gold); box-shadow: 0 0 15px rgba(245,198,107,0.4); transform: translateY(-2px); }
+.shop-items { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.shop-card { display: flex; align-items: center; gap: 12px; padding: 12px; }
+.shop-card-icon { font-size: 36px; width: 60px; text-align: center; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); flex-shrink: 0; }
+.shop-card-icon img { width: 54px; height: 54px; object-fit: contain; }
+.shop-card-info { flex: 1; text-align: right; }
+.shop-card-name { font-family: var(--font-persian); font-size: 15px; color: #fff; margin-bottom: 2px; }
+.shop-card-desc { font-size: 10px; color: #aaa; margin-bottom: 4px; line-height: 1.4; font-family: var(--font-persian); }
+.shop-card-cost { font-size: 13px; color: var(--gold); font-weight: bold; text-shadow: 0 1px 2px #000; font-family: var(--font-persian); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.shop-card-cost img { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; }
+
+.crate-card { display: flex; align-items: center; gap: 12px; padding: 12px; }
+.crate-card.disabled { opacity: 0.55; }
+.crate-icon { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); flex-shrink: 0; }
+.crate-info { flex: 1; text-align: right; }
+.crate-name { font-family: var(--font-persian); font-size: 15px; color: #fff; margin-bottom: 3px; }
+.crate-meta { font-size: 10px; color: #bbb; margin-bottom: 4px; font-family: var(--font-persian); }
+.crate-guarantee { font-size: 11px; color: #8bc34a; margin-bottom: 4px; line-height: 1.5; font-family: var(--font-persian); }
+.crate-cost { font-size: 13px; color: var(--gold); font-weight: bold; font-family: var(--font-persian); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.crate-cost img { width: 20px; height: 20px; object-fit: contain; }
+
+.chest-anim-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.9); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0; transition: opacity 0.3s; }
+.chest-anim-overlay.show { opacity: 1; }
+.chest-img-anim { width: 180px; height: 180px; object-fit: contain; filter: drop-shadow(0 0 30px rgba(245,198,107,0.5)); }
+@keyframes chestShake { 0% { transform: scale(1) rotate(0deg); } 20% { transform: scale(1.05) rotate(-5deg); } 40% { transform: scale(1.05) rotate(5deg); } 60% { transform: scale(1.1) rotate(-5deg); } 80% { transform: scale(1.1) rotate(5deg); } 100% { transform: scale(1.2) rotate(0deg); } }
+.chest-shaking { animation: chestShake 1s ease-in-out forwards; }
+.flash-effect { position: absolute; top: 50%; left: 50%; width: 150vmax; height: 150vmax; border-radius: 50%; background: radial-gradient(circle, #ffffff 10%, #fff8d6 30%, rgba(245, 198, 107, 0.9) 50%, transparent 75%); transform: translate(-50%, -50%) scale(0); opacity: 0; pointer-events: none; z-index: 10005; }
+@keyframes explodeLight { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 20% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; } }
+.flash-active { animation: explodeLight 1s cubic-bezier(0.1, 0.8, 0.2, 1) forwards; }
+.chest-anim-overlay.overlay-flashing { animation: overlayFlash 1.2s ease-out forwards; }
+@keyframes overlayFlash { 0% { background: rgba(255, 255, 255, 1); backdrop-filter: blur(0px); } 30% { background: rgba(255, 255, 255, 0.8); } 100% { background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); } }
+.chest-reward-box { display: none; flex-direction: column; align-items: center; animation: popIn 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.chest-reward-title { font-family: var(--font-persian); color: var(--gold); font-size: 28px; margin-bottom: 15px; text-shadow: 0 0 15px rgba(245,198,107,0.8); }
+.chest-reward-text { color: #fff; font-size: 18px; font-weight: bold; text-align: center; line-height: 2; margin-bottom: 25px; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 15px; border: 1px solid var(--gold); font-family: var(--font-persian); }
+.chest-reward-text img { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; }
+
+.btn-speedup-trigger { background: linear-gradient(180deg, #e91e63, #c2185b); color: #fff; border: 1px solid #ff80ab; border-radius: 8px; padding: 8px 12px; font-family: var(--font-persian); font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+.speedup-card { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; cursor: pointer; font-family: var(--font-persian); }
+.speedup-card:active { transform: scale(0.96); filter: brightness(1.3); }
+.speedup-card .s-name { font-size: 13px; color: #fff; font-family: var(--font-persian); }
+.speedup-card .s-name img { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; }
+.speedup-card .s-count { font-size: 12px; color: var(--gold); font-weight: bold; font-family: var(--font-persian); }
+.speedup-card.disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+.speedup-row { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 6px; }
+.btn-speedup { background: linear-gradient(180deg, #3b82f6, #1d4ed8); color: #fff; border: 1px solid #93c5fd; border-radius: 8px; padding: 10px; font-family: var(--font-persian); font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; }
+.btn-speedup:active { transform: scale(0.97); }
+.btn-cancel-craft { background: linear-gradient(180deg, #a84b4b, #7a2e2e); color: #fff; border: 1px solid #d97b7b; border-radius: 8px; padding: 10px; font-family: var(--font-persian); font-size: 13px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px; }
+
+.btn-epic-report { background: linear-gradient(180deg, #b68b3c, #8a6829); color: #000; border: 1px solid #d4af37; border-radius: 8px; padding: 12px 20px; font-family: var(--font-persian); font-size: 16px; cursor: pointer; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.4); transition: all 0.15s; }
+.btn-epic-report:active { transform: scale(0.95); filter: brightness(1.2); }
+.epic-report-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.3s ease; }
+.epic-report-box { background: linear-gradient(180deg, #2a1f1a, #140d09); border: 2px solid #b39658; border-radius: 15px; padding: 25px; width: 100%; max-width: 450px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.9), inset 0 0 20px rgba(0,0,0,0.8); color: #e5d5b2; text-align: center; position: relative; font-family: var(--font-persian); }
+.epic-report-box::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(245, 198, 107, 0.3); border-radius: 10px; pointer-events: none; }
+.epic-title { font-family: var(--font-persian); font-size: 28px; color: var(--gold); text-shadow: 0 2px 10px rgba(245,198,107,0.4); margin-bottom: 5px; }
+.epic-subtitle { font-size: 14px; color: #aaa; margin-bottom: 20px; font-family: var(--font-persian); }
+.epic-text { font-size: 14px; line-height: 1.8; text-align: justify; margin-bottom: 20px; color: #d1c3a5; font-family: var(--font-persian); }
+.epic-section { background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 12px; margin-bottom: 12px; text-align: right; }
+.epic-section-title { font-family: var(--font-persian); font-size: 16px; color: var(--gold); margin-bottom: 8px; border-bottom: 1px solid rgba(245,198,107,0.2); padding-bottom: 5px; }
+.epic-section-text { font-size: 13px; line-height: 1.6; font-family: var(--font-persian); }
+.epic-divider { height: 2px; background: radial-gradient(circle, var(--gold) 0%, transparent 80%); margin: 20px 0; }
+.btn-close-epic { background: #a84b4b; color: #fff; border: none; border-radius: 8px; padding: 12px 20px; font-family: var(--font-persian); font-weight: bold; font-size: 15px; cursor: pointer; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: all 0.15s; }
+.btn-close-epic:active { transform: scale(0.95); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+#splashScreen { position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; justify-content: flex-end; background: url('ghost/title_bg.png') center/cover no-repeat; transition: opacity 1s ease; cursor: pointer; }
+#splashScreen.hide { opacity: 0; pointer-events: none; }
+.splash-loading-container { padding-bottom: 15%; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.splash-loading-text { font-family: var(--font-persian); color: var(--gold); font-size: 22px; margin-bottom: 15px; text-shadow: 0 2px 5px #000, 0 0 15px var(--gold); animation: pulseText 1.5s infinite alternate; }
+.splash-loading-bar-wrap { position: relative; width: 70%; max-width: 400px; margin: 0 auto; padding-top: 35px; }
+.splash-loading-bar { width: 100%; height: 14px; background: rgba(0,0,0,0.8); border: 2px solid #b39658; border-radius: 10px; overflow: hidden; box-shadow: 0 0 20px rgba(245,198,107,0.4), inset 0 0 10px #000; }
+.splash-loading-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #8a6829, #f5c66b, #fff2c8, #f5c66b, #8a6829); background-size: 200% 100%; animation: splashFill 5s linear forwards, splashShine 2s linear infinite; box-shadow: 0 0 15px #f5c66b; }
+.splash-crown { position: absolute; top: 10px; right: 0; width: 50px; height: auto; filter: drop-shadow(0 0 10px rgba(245,198,107,0.8)); animation: crownMove 5s linear forwards; z-index: 10; }
+@keyframes splashFill { 0% { width: 0%; } 100% { width: 100%; } }
+@keyframes splashShine { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@keyframes pulseText { 0% { opacity: .55; transform: scale(1); text-shadow: 0 2px 5px #000, 0 0 8px rgba(245,198,107,.4); } 100% { opacity: 1; transform: scale(1.05); text-shadow: 0 2px 5px #000, 0 0 22px rgba(245,198,107,.9); } }
+@keyframes crownMove { 0% { right: 0; transform: scale(1); } 50% { transform: scale(1.1); } 100% { right: calc(100% - 50px); transform: scale(1); } }
+
+@keyframes crownFloat {
+  from { transform: translate(-50%, -50%) scale(1) rotate(-3deg); }
+  to   { transform: translate(-50%, -55%) scale(1.05) rotate(3deg); }
+}
+
+.confetti { position: fixed; top: -20px; z-index: 99999; border-radius: 2px; pointer-events: none; animation: confettiFall linear forwards; }
+@keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+.log-line { padding: 4px 0; font-size: 12px; color: #ddd; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: var(--font-persian); }
+.result-log { max-height: 140px; overflow-y: auto; text-align: right; font-family: var(--font-persian); }
+
+.msg-card { display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(0,0,0,0.5)); padding: 10px; border-radius: 12px; border: 1px solid rgba(245,198,107,0.22); transition: all 0.2s; font-family: var(--font-persian); }
+.msg-card:active { transform: scale(0.98); }
+.msg-card.unread { background: linear-gradient(135deg, rgba(245,198,107,0.12), rgba(0,0,0,0.5)); box-shadow: 0 0 12px rgba(245,198,107,0.25); }
+.msg-card.read { opacity: 0.7; }
+.msg-icon { font-size: 26px; width: 36px; text-align: center; flex: 0 0 36px; }
+.msg-body { flex: 1; min-width: 0; }
+.msg-title { font-family: var(--font-persian); font-size: 15px; margin-bottom: 3px; }
+.msg-text { font-size: 12px; color: #ccc; line-height: 1.5; word-break: break-word; font-family: var(--font-persian); }
+.msg-time { font-size: 10px; color: #888; margin-top: 4px; font-family: var(--font-persian); }
+
+.train-progress-wrap { display: flex; align-items: center; gap: 10px; width: 100%; margin-bottom: 8px; }
+.train-unit-thumb { width: 50px; height: 50px; object-fit: contain; border-radius: 8px; border: 2px solid var(--gold); background: #1a252b; flex-shrink: 0; box-shadow: 0 0 12px rgba(245,198,107,0.35); }
+
+.coin-burst-layer { position: absolute; inset: 0; pointer-events: none; z-index: 10006; overflow: hidden; }
+.burst-coin { position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; pointer-events: none; box-shadow: 0 0 12px rgba(245,198,107,0.9), 0 0 24px rgba(255,215,0,0.7); animation: coinBurst var(--dur, 1.5s) ease-out var(--delay, 0s) forwards; will-change: transform, opacity; }
+@keyframes coinBurst {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1.4) rotate(90deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scale(0.4) rotate(var(--rot, 0deg)); }
+}
+#levelChestCinematic.overlay-flashing { animation: levelOverlayFlash 1.4s ease-out forwards; }
+@keyframes levelOverlayFlash {
+  0% { background: rgba(255, 255, 255, 1); }
+  30% { background: rgba(255, 240, 150, 0.9); }
+  60% { background: rgba(255, 215, 0, 0.5); }
+  100% { background: rgba(0, 0, 0, 0.9); }
+}
+
+/* ============================================================
+   ➕ دکمه + (Plus) برای خرید سریع
+   ============================================================ */
+.btn-plus {
+  background: linear-gradient(180deg, #4caf50, #2e7d32);
+  color: #fff;
+  border: 1px solid #8bc34a;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  font-size: 16px;
+  font-weight: 900;
+  margin-right: 4px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 8px rgba(76,175,80,0.6);
+  animation: pulsePlus 1.5s infinite alternate;
+}
+@keyframes pulsePlus {
+  from { transform: scale(1); box-shadow: 0 0 8px rgba(76,175,80,0.6); }
+  to { transform: scale(1.1); box-shadow: 0 0 16px rgba(76,175,80,1); }
+}
+
+/* ============================================================
+   😍 سیستم پیشنهاد ویژه (زیر مپ)
+   ============================================================ */
+#specialOfferBtn {
+  background: linear-gradient(180deg, #e91e63, #c2185b);
+  color: #fff; border: 2px solid #ff80ab; border-radius: 12px;
+  padding: 10px 20px; font-family: var(--font-persian); font-weight: bold; font-size: 16px;
+  cursor: pointer; box-shadow: 0 0 15px rgba(233, 30, 99, 0.6);
+  animation: pulseOffer 1.5s infinite alternate; display: inline-flex; align-items: center; gap: 8px;
+}
+@keyframes pulseOffer {
+  from { transform: scale(1); box-shadow: 0 0 10px rgba(233, 30, 99, 0.5); }
+  to { transform: scale(1.05); box-shadow: 0 0 25px rgba(233, 30, 99, 0.9); }
+}
+
+#specialOfferModal {
+  position: fixed; inset: 0; z-index: 9500; background: rgba(0,0,0,0.9);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  backdrop-filter: blur(5px); font-family: var(--font-persian);
+}
+#specialOfferModal.show { opacity: 1; pointer-events: auto; }
+.offer-box {
+  background: linear-gradient(180deg, #1a252b, #0a1014); border: 2px solid #e91e63;
+  border-radius: 20px; padding: 20px; width: 90%; max-width: 400px;
+  box-shadow: 0 0 40px rgba(233, 30, 99, 0.4); text-align: right;
+  max-height: 85vh; overflow-y: auto; position: relative;
+}
+.offer-title { color: #ff80ab; font-size: 22px; text-align: center; margin-bottom: 15px; font-weight: bold; }
+.offer-task {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 14px; color: #eee;
+}
+.offer-task.done { background: rgba(76,175,80,0.15); border-color: #4caf50; color: #4caf50; }
+.offer-task-count { font-weight: bold; color: var(--gold); font-size: 15px; }
+.offer-reward-box {
+  background: rgba(245,198,107,0.1); border: 1px dashed var(--gold);
+  border-radius: 10px; padding: 15px; text-align: center; margin: 15px 0;
+  font-size: 16px; color: #fff; line-height: 1.6;
+}
+.offer-btn-claim {
+  width: 100%; background: linear-gradient(180deg, #4caf50, #2e7d32); color: #fff;
+  border: none; padding: 12px; border-radius: 10px; font-family: var(--font-persian);
+  font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.offer-btn-claim:disabled { background: #555; color: #999; cursor: not-allowed; box-shadow: none; }
+.offer-close { position: absolute; top: 15px; left: 15px; background: transparent; border: none; color: #aaa; font-size: 24px; cursor: pointer; }
+
+/* استایل سفید/سیاه به‌صورت دستی از تنظیمات تعیین می‌شود (نه از تنظیمات گوشی) */
+
+/* Daily mission tiers and timed rainbow FOMO button */
+.mission-tier { margin: 12px 0 18px; padding: 12px; border: 1px solid rgba(245,198,107,.28); border-radius: 14px; background: rgba(5,12,16,.55); }
+.mission-tier-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; color:var(--gold); margin-bottom:10px; }
+.mission-tier-reward { color:#c5cbd0; font-size:11px; line-height:1.7; margin-top:4px; }
+.mission-progress { color:#aaa; font-size:11px; margin-top:4px; }
+.mission-check { color:#4caf50; font-size:20px; font-weight:bold; padding:0 8px; }
+.mission-claim { width:100%; margin-top:10px; }
+.mission-claim:disabled { opacity:.55; cursor:not-allowed; }
+.fomo-rainbow-btn {
+  display:block; width:min(94%,520px); margin:8px auto; padding:12px 16px;
+  border:2px solid rgba(255,255,255,.75); border-radius:14px; color:#fff;
+  font: bold 16px var(--font-persian); cursor:pointer;
+  background:linear-gradient(110deg,#ff1744,#ff9100,#ffee00,#00c853,#00b0ff,#651fff,#d500f9,#ff1744);
+  background-size:300% 300%; animation:fomoRainbow 2.2s linear infinite, fomoGlow 1.2s ease-in-out infinite alternate;
+  text-shadow:0 2px 5px #000; box-shadow:0 0 16px rgba(255,255,255,.25);
+}
+@keyframes fomoRainbow { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
+@keyframes fomoGlow { from{filter:brightness(.95);transform:translateY(0)} to{filter:brightness(1.25);transform:translateY(-2px)} }
+@media (prefers-reduced-motion: reduce) { .fomo-rainbow-btn { animation:none; } }
+
+/* ============================================================
+   👑 ROYAL ECONOMY — دفتر اقتصاد سلطنتی (طرح بالانس اقتصاد)
+   ============================================================ */
+#royal-economy-body { width:100%; text-align:right; padding: 0 8px 18px; }
+.royal-econ-head { background: linear-gradient(180deg, rgba(245,198,107,0.16), rgba(10,16,20,0.2)); border:1px solid var(--glass-border); border-radius:14px; padding:12px; margin-bottom:10px; }
+.royal-econ-title { font-family: var(--font-english); font-size:20px; letter-spacing:1px; color: var(--gold); text-align:center; }
+.royal-econ-sub { font-size:12px; color:#c9d6df; text-align:center; margin-top:4px; line-height:1.6; }
+.royal-econ-meta { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; font-size:12px; color:#e8dcc0; margin-top:8px; }
+.royal-econ-section-title { font-family: var(--font-persian); color: var(--gold); font-size:15px; margin:14px 0 8px; padding-right:4px; }
+.royal-econ-grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:8px; }
+.royal-econ-prod-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; }
+.royal-econ-res { display:flex; flex-direction:column; align-items:center; gap:3px; padding:10px 6px; min-height:86px; background:rgba(8,14,20,0.72); border:1px solid rgba(245,198,107,0.28); border-radius:12px; color:var(--text); font-family:inherit; cursor:pointer; transition: border-color .2s, transform .15s; }
+.royal-econ-res:active { transform: scale(0.98); }
+.royal-econ-res.selected { border-color: var(--gold); box-shadow: 0 0 12px rgba(245,198,107,0.25); }
+.royal-econ-res.low { border-color: rgba(255,82,82,0.55); }
+.royal-econ-res-icon { font-size:20px; line-height:1; }
+.royal-econ-res-name { font-size:11px; color:#b9c7d1; }
+.royal-econ-res-amount { font-size:16px; font-weight:bold; color:#fff; font-family:var(--font-persian); }
+.royal-econ-res-rate { font-size:10px; color:#8bc34a; }
+.royal-econ-res.low .royal-econ-res-rate { color:#ff8a80; }
+.royal-econ-panel { background:rgba(8,14,20,0.72); border:1px solid rgba(245,198,107,0.22); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+.royal-econ-panel-title { color: var(--gold); font-size:14px; margin-bottom:6px; display:flex; align-items:center; gap:6px; }
+.royal-econ-row { display:flex; justify-content:space-between; gap:10px; font-size:12px; color:#dfe8ee; padding:3px 0; line-height:1.7; flex-wrap:wrap; }
+.royal-econ-bar { height:8px; background:rgba(255,255,255,0.08); border-radius:6px; overflow:hidden; margin:4px 0 6px; }
+.royal-econ-bar > div { height:100%; background:linear-gradient(90deg,#f5c66b,#c8963a); }
+.royal-econ-action { width:100%; margin-top:6px; padding:9px; border-radius:9px; border:1px solid var(--gold); background:linear-gradient(180deg,#f5c66b,#c8963a); color:#1a1206; font-family:inherit; font-size:13px; font-weight:bold; cursor:pointer; }
+.royal-econ-action.alt { background:linear-gradient(180deg,#4caf50,#2e7d32); border-color:#2e7d32; color:#fff; }
+.royal-econ-action:disabled { background:#2b343a; border-color:#3c474e; color:#86929a; cursor:not-allowed; }
+.royal-econ-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.royal-econ-tab { padding:6px 10px; border-radius:8px; border:1px solid rgba(245,198,107,0.3); background:rgba(0,0,0,0.35); color:#d7c9ad; font-family:inherit; font-size:11px; cursor:pointer; }
+.royal-econ-tab.active { background:rgba(245,198,107,0.2); border-color:var(--gold); color:var(--gold); }
+.royal-econ-hint { font-size:11px; color:#93a4af; margin:6px 0 3px; }
+.royal-econ-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.royal-econ-tag { font-size:11px; padding:3px 8px; border-radius:999px; background:rgba(245,198,107,0.12); border:1px solid rgba(245,198,107,0.25); color:#e7d9bd; }
+.royal-econ-tag.dim { color:#8d9aa3; border-color:rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); }
+.royal-econ-insight { font-size:12px; color:#dfe8ee; padding:4px 0; line-height:1.8; }
+.royal-econ-dim { color:#8d9aa3; font-size:11px; }
+@media (max-width: 720px) {
+  .royal-econ-prod-grid { grid-template-columns: 1fr; }
+  .royal-econ-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+/* ============================================================
+   ✨ v134 — پوسته سه‌بعدی/براق دکمه‌ها + نورپردازی و جان‌بخشی صحنه
+   (فقط لایه ظاهری؛ هیچ مقدار اقتصادی/منطقی را تغییر نمی‌دهد)
+   ============================================================ */
+
+/* ---------- ۱) دکمه‌های سه‌بعدی و براق ---------- */
+.btn-action, .btn-craft, .btn-recruit, .btn-close-full, .btn-upgrade, .btn-speedup,
+.btn-speedup-trigger, .btn-fight, .btn-rematch, .btn-buy, .btn-retreat, .btn-result-close,
+.btn-cancel-craft, .btn-epic-report, .btn-close-epic, .btn-confirm, .btn-cancel,
+.btn-debug, .btn-close-inv, .btn-plus, .qty-btn, .btn-inv, .p-btn, .shop-tab,
+.mission-claim, .royal-econ-action, .royal-econ-tab, .offer-btn-claim,
+#specialOfferBtn, .fomo-rainbow-btn {
+  position: relative;
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -2px 4px rgba(0,0,0,.35),
+    0 2px 0 rgba(0,0,0,.35),
+    0 4px 0 rgba(0,0,0,.28),
+    0 8px 16px rgba(0,0,0,.45);
+  transition: box-shadow .18s ease, translate .12s ease, transform .18s ease, filter .18s ease, background-color .18s ease, color .18s ease;
+}
+/* براقیت شیشه‌ای: نوار نور بالای دکمه، زیر متن (z-index منفی داخل لایه ایزوله) */
+.btn-action::after, .btn-craft::after, .btn-recruit::after, .btn-close-full::after, .btn-upgrade::after,
+.btn-speedup::after, .btn-speedup-trigger::after, .btn-fight::after, .btn-rematch::after, .btn-buy::after,
+.btn-retreat::after, .btn-result-close::after, .btn-cancel-craft::after, .btn-epic-report::after,
+.btn-close-epic::after, .btn-confirm::after, .btn-cancel::after, .btn-debug::after, .btn-close-inv::after,
+.btn-plus::after, .qty-btn::after, .btn-inv::after, .p-btn::after, .shop-tab::after,
+.mission-claim::after, .royal-econ-action::after, .royal-econ-tab::after,
+.offer-btn-claim::after, #specialOfferBtn::after, .fomo-rainbow-btn::after {
+  content: '';
+  position: absolute; top: 1px; left: 2px; right: 2px; height: 44%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.50), rgba(255,255,255,.14) 62%, rgba(255,255,255,0));
+  mix-blend-mode: screen; opacity: .62; pointer-events: none; z-index: -1;
+}
+.btn-action:hover, .btn-craft:hover, .btn-recruit:hover, .btn-close-full:hover, .btn-upgrade:hover,
+.btn-speedup:hover, .btn-speedup-trigger:hover, .btn-buy:hover, .btn-rematch:hover, .btn-fight:hover,
+.btn-retreat:hover, .btn-result-close:hover, .btn-cancel-craft:hover, .btn-epic-report:hover,
+.btn-close-epic:hover, .btn-confirm:hover, .btn-cancel:hover, .btn-debug:hover, .btn-close-inv:hover,
+.btn-plus:hover, .qty-btn:hover, .btn-inv:hover, .p-btn:hover, .shop-tab:hover, .mission-claim:hover,
+.royal-econ-action:hover, .royal-econ-tab:hover, .offer-btn-claim:hover, #specialOfferBtn:hover {
+  translate: 0 -1px;
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.60),
+    inset 0 -2px 4px rgba(0,0,0,.32),
+    0 3px 0 rgba(0,0,0,.34),
+    0 5px 0 rgba(0,0,0,.26),
+    0 12px 22px rgba(0,0,0,.5),
+    0 0 16px rgba(245,198,107,.28);
+}
+.btn-action:active, .btn-craft:active, .btn-recruit:active, .btn-close-full:active, .btn-upgrade:active,
+.btn-speedup:active, .btn-speedup-trigger:active, .btn-buy:active, .btn-rematch:active, .btn-fight:active,
+.btn-retreat:active, .btn-result-close:active, .btn-cancel-craft:active, .btn-epic-report:active,
+.btn-close-epic:active, .btn-confirm:active, .btn-cancel:active, .btn-debug:active, .btn-close-inv:active,
+.btn-plus:active, .qty-btn:active, .btn-inv:active, .p-btn:active, .shop-tab:active, .mission-claim:active,
+.royal-econ-action:active, .royal-econ-tab:active, .offer-btn-claim:active, #specialOfferBtn:active {
+  translate: 0 2px;
+  filter: brightness(1.14);
+  box-shadow:
+    inset 0 2px 7px rgba(0,0,0,.55),
+    inset 0 -1px 2px rgba(255,255,255,.10),
+    0 1px 0 rgba(0,0,0,.35),
+    0 2px 6px rgba(0,0,0,.4);
+}
+.btn-action:disabled, .btn-craft:disabled, .btn-recruit:disabled, .btn-close-full:disabled,
+.btn-upgrade:disabled, .btn-buy:disabled, .btn-rematch:disabled, .btn-fight:disabled,
+.qty-btn:disabled, .p-btn:disabled, .royal-econ-action:disabled, .offer-btn-claim:disabled,
+.btn-speedup:disabled, .btn-speedup-trigger:disabled, .mission-claim:disabled {
+  translate: 0 0;
+  filter: grayscale(.45) brightness(.82);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 1px 0 rgba(0,0,0,.3), 0 3px 8px rgba(0,0,0,.3);
+}
+.btn-action:disabled::after, .btn-craft:disabled::after, .btn-recruit:disabled::after,
+.btn-upgrade:disabled::after, .btn-buy:disabled::after, .btn-rematch:disabled::after,
+.btn-speedup:disabled::after, .qty-btn:disabled::after, .royal-econ-action:disabled::after,
+.mission-claim:disabled::after, .offer-btn-claim:disabled::after { opacity: .18; }
+
+/* نبض ملایم روی دکمه‌های اصلی کنش (حس زنده بودن)
+   #specialOfferBtn انیمیشن مخصوص خودش (pulseOffer) را دارد و دست نمی‌خورد */
+.btn-upgrade:not(:disabled), .btn-fight:not(:disabled) {
+  animation: ctaAlive 4.5s ease-in-out infinite alternate;
+}
+@keyframes ctaAlive {
+  from { filter: brightness(1) saturate(1); }
+  to   { filter: brightness(1.1) saturate(1.08); }
+}
+
+/* ---------- ۲) نورپردازی صحنه و نقشه ---------- */
+.stage { position: relative; }
+.stage::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(62% 52% at 50% 0%, rgba(245,198,107,.14), transparent 72%),
+    radial-gradient(48% 42% at 50% 100%, rgba(70,140,190,.12), transparent 76%);
+}
+.map-light {
+  position: absolute; inset: 0; border-radius: 20px; overflow: hidden;
+  pointer-events: none; z-index: 2;
+  background:
+    radial-gradient(46% 36% at var(--sun1-x, 50%) var(--sun1-y, 32%), rgba(255,226,154,.20), transparent 72%),
+    radial-gradient(38% 30% at var(--sun2-x, 76%) var(--sun2-y, 66%), rgba(96,196,255,.13), transparent 74%);
+  box-shadow: inset 0 0 26px rgba(255,214,140,.18), inset 0 0 0 1px rgba(255,226,154,.10);
+  mix-blend-mode: screen;
+  animation: mapLightPulse 6.5s ease-in-out infinite alternate;
+}
+.map-light::after {
+  content: ''; position: absolute; top: -45%; left: -55%; width: 55%; height: 190%;
+  transform: rotate(14deg);
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.18) 45%, rgba(255,255,255,.06) 55%, transparent);
+  animation: mapLightSweep 10.5s linear infinite;
+}
+@keyframes mapLightPulse {
+  from { opacity: .72; }
+  to   { opacity: 1; }
+}
+@keyframes mapLightSweep {
+  0%   { left: -60%; }
+  100% { left: 115%; }
+}
+
+/* ---------- ۳) جان‌بخشی ساختمان‌ها (شناوری نرم + درخشش هاور) ---------- */
+.building { animation: bldFloat 6s ease-in-out infinite alternate; }
+.castle    { animation-duration: 7.6s; animation-delay: -1.4s; }
+.farm      { animation-duration: 6.4s; animation-delay: -2.6s; }
+.mine      { animation-duration: 5.8s; animation-delay: -0.8s; }
+.lumber    { animation-duration: 6.8s; animation-delay: -3.2s; }
+.smith     { animation-duration: 6.1s; animation-delay: -1.9s; }
+.barracks  { animation-duration: 7.1s; animation-delay: -2.2s; }
+.academy   { animation-duration: 6.6s; animation-delay: -0.4s; }
+.hospital  { animation-duration: 6.9s; animation-delay: -3.6s; }
+.watchtower{ animation-duration: 5.6s; animation-delay: -2.9s; }
+@keyframes bldFloat {
+  from { translate: 0 0; }
+  to   { translate: 0 -3px; }
+}
+.building:hover { filter: brightness(1.1) drop-shadow(0 0 12px rgba(245,198,107,.65)) drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+.building.wall:hover { filter: sepia(1) hue-rotate(180deg) saturate(2) brightness(1.12) drop-shadow(0 0 12px rgba(120,210,255,.6)) drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+
+/* ---------- ۴) نور لبه‌ها در هدر/نوار منابع ---------- */
+.player-header { box-shadow: 0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(245,198,107,.20); }
+.resource-bar { box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 4px 12px rgba(0,0,0,.35); }
+.nav button.active { box-shadow: 0 0 14px rgba(245,198,107,.38), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 6px rgba(0,0,0,.35); }
+
+/* ---------- ۵) احترام به کاهش حرکت ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .building, .map-light, .map-light::after,
+  .btn-upgrade:not(:disabled), .btn-fight:not(:disabled) { animation: none; }
+  .btn-action:hover, .btn-craft:hover, .btn-recruit:hover, .btn-close-full:hover, .btn-upgrade:hover,
+  .btn-buy:hover, .btn-rematch:hover, .btn-fight:hover, .btn-inv:hover, .p-btn:hover, .shop-tab:hover,
+  .qty-btn:hover, .btn-plus:hover, .royal-econ-action:hover { translate: none; }
+}
+/* ============================================================
+   🎨 v135 — VISUAL EVOLUTION v2.0
+   لایهٔ کامل طراحی بصری: هویت سلطنتی، پنل‌ها، کارت‌ها، نبرد،
+   نقشهٔ زنده، نورپردازی، حالت شب، واکنش‌گرایی و دسترس‌پذیری.
+   فقط ظاهر — هیچ منطق اقتصاد/نبرد/سیو تغییر نمی‌کند.
+   ============================================================ */
+
+/* ---------- ۰) توکن‌های طراحی ---------- */
+:root {
+  color-scheme: light dark;
+  --bg-0: #0B1723;
+  --bg-1: #122436;
+  --bg-2: #172A3D;
+  --panel-0: rgba(23, 42, 61, .92);
+  --panel-1: rgba(11, 23, 35, .94);
+  --gold: #D6AE57;
+  --gold-light: #F0D68E;
+  --gold-deep: #A77A32;
+  --gold-line: rgba(214, 174, 87, .34);
+  --gold-line-soft: rgba(214, 174, 87, .16);
+  --ok: #45B879;
+  --warn: #E3A63D;
+  --err: #D45E5E;
+  --aqua: #36C0C7;
+  --rare: #A981E8;
+  --text: #F6ECD8;
+  --muted: #A7B8C4;
+  --line: rgba(214, 174, 87, .32);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-panel: 0 10px 30px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07);
+  --shadow-gold: 0 0 18px rgba(214, 174, 87, .28);
+  --font-num: 'Vazirmatn', 'PersianFont', Tahoma, sans-serif;
+}
+
+/* ---------- ۱) پایه، پس‌زمینه و تایپوگرافی ---------- */
+html { background: var(--bg-0); }
+body {
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(54, 192, 199, .10), transparent 60%),
+    radial-gradient(90% 60% at 50% 110%, rgba(214, 174, 87, .10), transparent 65%),
+    linear-gradient(180deg, #0E1D2B 0%, #0B1723 45%, #08111A 100%);
+  color: var(--text);
+  font-feature-settings: "ss01";
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 236, 190, .55), transparent 60%),
+    radial-gradient(1px 1px at 78% 12%, rgba(255, 236, 190, .40), transparent 60%),
+    radial-gradient(1px 1px at 32% 72%, rgba(255, 236, 190, .35), transparent 60%),
+    radial-gradient(2px 2px at 88% 62%, rgba(255, 236, 190, .28), transparent 60%),
+    radial-gradient(2px 2px at 58% 88%, rgba(255, 236, 190, .22), transparent 60%);
+  opacity: .8;
+}
+body > * { position: relative; z-index: 1; }
+
+::selection { background: rgba(214, 174, 87, .35); color: #fff; }
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+/* اعداد و مبالغ */
+#ui-gold, #ui-diamond, #ui-crystal, #ui-wood, #ui-azooghe, #ui-stone, #ui-iron, #ui-coal,
+.stat-value, .shop-card-cost, .offer-task-count, .unit-cost, .cost-item {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- ۲) برند و هدر فرمانده ---------- */
+.brand {
+  position: relative;
+  padding: calc(8px + env(safe-area-inset-top)) 0 4px;
+  background: linear-gradient(180deg, rgba(8, 17, 26, .9), transparent);
+}
+.brand::before, .brand::after {
+  content: '';
+  position: absolute; top: 46%; width: 26%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 174, 87, .55));
+}
+.brand::before { right: 2%; }
+.brand::after { left: 2%; transform: scaleX(-1); }
+.brand .en {
+  font-size: clamp(15px, 4.6vw, 21px);
+  letter-spacing: 3px;
+  background: linear-gradient(180deg, #FFF6D8, #F0D68E 45%, #C79A45 78%, #8C6A2A);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .7)) drop-shadow(0 0 12px rgba(214, 174, 87, .22));
+}
+.brand .fa { color: #CBB994; letter-spacing: 1px; }
+
+.player-header {
+  background:
+    linear-gradient(180deg, rgba(29, 51, 72, .96), rgba(13, 28, 42, .98));
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line-soft);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06);
+  padding: 7px 12px;
+  gap: 8px;
+}
+.commander-name {
+  font-size: 14px;
+  letter-spacing: .2px;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.commander-name span {
+  color: var(--muted);
+  font-size: 10.5px;
+  margin-top: 1px;
+  letter-spacing: .3px;
+}
+.player-profile { gap: 6px; padding: 3px; border-radius: 12px; }
+.player-profile:hover { background: rgba(214, 174, 87, .07); }
+.profile-avatar {
+  width: 44px; height: 44px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .45), 0 0 14px rgba(214, 174, 87, .45);
+  background: linear-gradient(180deg, #1B3044, #0B1723);
+}
+.level-badge {
+  background: linear-gradient(180deg, #F0D68E, #C79A45 55%, #8C6A2A);
+  color: #241703;
+  border: 1px solid rgba(255, 246, 216, .55);
+  border-radius: 8px;
+  padding: 3px 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 2px 5px rgba(0, 0, 0, .45);
+  font-size: 11.5px;
+}
+.power-badge {
+  background: linear-gradient(180deg, rgba(27, 48, 68, .95), rgba(10, 20, 30, .95));
+  border: 1px solid var(--gold-line);
+  color: var(--gold-light);
+  border-radius: 8px;
+  padding: 3px 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  font-size: 11.5px;
+}
+.castle-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: linear-gradient(180deg, rgba(27, 48, 68, .95), rgba(10, 20, 30, .95));
+  border: 1px solid var(--gold-line);
+  color: var(--gold-light);
+  border-radius: 8px; padding: 3px 7px;
+  font-size: 11.5px; font-weight: bold;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.castle-chip span { font-family: var(--font-num); }
+.btn-inv {
+  background: linear-gradient(180deg, #24405A, #13283B);
+  border: 1px solid var(--gold-line);
+  color: var(--gold-light);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 3px 8px rgba(0, 0, 0, .4);
+}
+.btn-inv:hover { border-color: var(--gold); color: #FFF3D0; }
+
+/* نوار تجربه */
+.xp-bar-container {
+  height: 17px;
+  background: linear-gradient(180deg, #08121B, #101F2D);
+  border-bottom: 1px solid var(--gold-line-soft);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .7);
+}
+.xp-bar-fill {
+  background: linear-gradient(90deg, #8C6A2A, #D6AE57 35%, #F0D68E 55%, #D6AE57 75%, #8C6A2A);
+  box-shadow: 0 0 12px rgba(240, 214, 142, .55);
+  border-radius: 0 999px 999px 0;
+}
+.xp-bar-text { font-size: 10px; letter-spacing: .3px; text-shadow: 0 1px 3px #000, 0 0 6px rgba(0,0,0,.8); }
+
+/* ---------- ۳) نوار منابع ---------- */
+.resource-bar {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 7px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  background: linear-gradient(180deg, rgba(23, 42, 61, .98), rgba(12, 24, 36, .98));
+  border-bottom: 1px solid var(--gold-line-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 4px 12px rgba(0, 0, 0, .35);
+}
+.resource-bar::-webkit-scrollbar { display: none; }
+.res-item {
+  flex: 0 0 auto;
+  gap: 4px;
+  padding: 4px 9px 4px 5px;
+  min-height: 30px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(30, 54, 76, .9), rgba(9, 19, 29, .92));
+  border: 1px solid var(--gold-line-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 2px 6px rgba(0, 0, 0, .35);
+  font-size: 12px;
+  color: var(--text);
+}
+.res-item::after { display: none; }
+.res-item span { color: var(--text); }
+.res-item img {
+  width: 19px !important; height: 19px !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6));
+}
+.res-item .ico { font-size: 16px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.res-item:first-child { border-color: rgba(214, 174, 87, .45); }
+.res-item.res-mini { opacity: .96; }
+.btn-plus {
+  width: 20px; height: 20px;
+  margin-right: 2px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  background: linear-gradient(180deg, #45B879, #237A4B);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 0 8px rgba(69, 184, 121, .45);
+  animation: pulsePlus 2.6s ease-in-out infinite alternate;
+  font-size: 14px;
+}
+@media (min-width: 720px) {
+  .resource-bar { justify-content: center; }
+}
+
+/* ---------- ۴) نقشه: قاب، نور، محیط زنده ---------- */
+.stage { padding: 6px 12px 8px; }
+.map::before {
+  border: 2px solid rgba(214, 174, 87, .65);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 0 42px rgba(4, 12, 18, .85),
+    inset 0 0 0 1px rgba(255, 246, 216, .10),
+    0 14px 34px rgba(0, 0, 0, .6),
+    0 0 22px rgba(214, 174, 87, .12);
+  filter: saturate(1.06) contrast(1.02);
+}
+.map::after {
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(3, 9, 14, .52) 100%),
+    linear-gradient(180deg, rgba(5, 12, 18, .18), transparent 24%, transparent 76%, rgba(5, 12, 18, .30));
+}
+.map-frame {
+  position: absolute; inset: -6px; z-index: 9; pointer-events: none;
+  border-radius: 26px;
+  border: 1px solid rgba(240, 214, 142, .40);
+  box-shadow:
+    0 0 0 3px rgba(8, 17, 26, .55),
+    inset 0 0 0 1px rgba(255, 246, 216, .10),
+    0 0 26px rgba(214, 174, 87, .16);
+}
+.map-frame::before {
+  content: '';
+  position: absolute; inset: -1px; border-radius: inherit;
+  background:
+    radial-gradient(circle at 0 0, rgba(240, 214, 142, .35), transparent 22%),
+    radial-gradient(circle at 100% 0, rgba(240, 214, 142, .35), transparent 22%),
+    radial-gradient(circle at 0 100%, rgba(240, 214, 142, .22), transparent 24%),
+    radial-gradient(circle at 100% 100%, rgba(240, 214, 142, .22), transparent 24%);
+  opacity: .9;
+}
+.map-ambient {
+  position: absolute; inset: 0; z-index: 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  pointer-events: none;
+}
+.map-ambient .fx { position: absolute; display: block; pointer-events: none; }
+
+/* دود ملایم دودکش‌ها */
+.fx-smoke {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 232, 236, .55), rgba(226, 232, 236, 0) 70%);
+  filter: blur(3px);
+  opacity: 0;
+  animation: fxSmoke 9s ease-in-out infinite;
+}
+.fx-smoke-1 { left: 47%; top: 30%; animation-delay: .6s; }
+.fx-smoke-2 { left: 20%; top: 55%; animation-delay: 4.2s; }
+@keyframes fxSmoke {
+  0%   { opacity: 0; transform: translate3d(0, 6px, 0) scale(.7); }
+  22%  { opacity: .30; }
+  70%  { opacity: .12; }
+  100% { opacity: 0; transform: translate3d(-10px, -34px, 0) scale(1.9); }
+}
+
+/* کرم‌شب‌تاب‌ها و غبار نور */
+.fx-fireflies {
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 18% 64%, rgba(255, 226, 140, .9), transparent 60%),
+    radial-gradient(2px 2px at 66% 38%, rgba(255, 226, 140, .75), transparent 60%),
+    radial-gradient(1.5px 1.5px at 82% 72%, rgba(255, 226, 140, .65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 38% 84%, rgba(160, 226, 255, .55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 54% 24%, rgba(255, 226, 140, .55), transparent 60%);
+  opacity: .9;
+  animation: fxFireflies 11s ease-in-out infinite alternate;
+}
+@keyframes fxFireflies {
+  0%   { opacity: .35; transform: translate3d(0, 0, 0); }
+  50%  { opacity: .85; transform: translate3d(3px, -5px, 0); }
+  100% { opacity: .45; transform: translate3d(-4px, 2px, 0); }
+}
+
+/* هالهٔ گرمای مشعل‌ها */
+.fx-glow {
+  width: 46%; height: 46%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 196, 96, .22), transparent 68%);
+  mix-blend-mode: screen;
+  filter: blur(6px);
+  animation: fxGlow 7s ease-in-out infinite alternate;
+}
+.fx-glow-1 { left: 34%; top: 26%; }
+.fx-glow-2 { left: 62%; top: 46%; animation-delay: -3s; }
+@keyframes fxGlow {
+  from { opacity: .45; transform: scale(.96); }
+  to   { opacity: .85; transform: scale(1.05); }
+}
+
+/* ساختمان‌ها */
+.building {
+  filter: drop-shadow(0 7px 10px rgba(0, 0, 0, .65)) drop-shadow(0 0 1px rgba(255, 220, 140, .18));
+  transition: filter .22s ease, translate .22s ease;
+}
+.building:hover {
+  filter: brightness(1.12) drop-shadow(0 0 14px rgba(240, 214, 142, .65)) drop-shadow(0 7px 10px rgba(0, 0, 0, .6));
+}
+
+/* نشانگر وضعیت ساختمان‌ها */
+.notif-icon {
+  width: 26px; height: 26px;
+  font-size: 14px;
+  border: 1px solid rgba(255, 255, 255, .65);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .6), 0 0 0 3px rgba(0, 0, 0, .25);
+  animation: notifBreathe 2.8s ease-in-out infinite alternate;
+}
+.notif-icon::after {
+  content: '';
+  position: absolute; inset: -4px; border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: .35;
+  animation: notifRing 2.8s ease-out infinite;
+}
+@keyframes notifBreathe {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to   { transform: translate(-50%, -50%) scale(1.06); }
+}
+@keyframes notifRing {
+  0%   { transform: scale(.9); opacity: .45; }
+  70%  { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+.notif-icon[data-cls="hospital"] {
+  transform: translate(-50%, -50%) translate(-15px, 15px);
+  animation-name: notifBreatheOffset;
+}
+@keyframes notifBreatheOffset {
+  from { transform: translate(-50%, -50%) translate(-15px, 15px) scale(1); }
+  to   { transform: translate(-50%, -50%) translate(-15px, 15px) scale(1.06); }
+}
+
+/* ---------- ۵) ناوبری پایین ---------- */
+.nav {
+  background: linear-gradient(180deg, rgba(20, 38, 55, .98), rgba(7, 15, 23, 1));
+  border-top: 1px solid var(--gold-line);
+  padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05);
+  gap: 4px;
+}
+.nav button {
+  min-height: 54px;
+  border-radius: 13px;
+  color: #AEBEC9;
+  font-size: 10.5px;
+  padding: 6px 2px;
+  transition: color .2s ease, background-color .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+.nav button:active { transform: translateY(1px) scale(.97); }
+.nav button.active {
+  background:
+    radial-gradient(120% 120% at 50% 110%, rgba(214, 174, 87, .30), transparent 68%),
+    linear-gradient(180deg, rgba(43, 66, 88, .95), rgba(15, 30, 44, .98));
+  color: var(--gold-light);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 216, .18),
+    inset 0 -2px 8px rgba(0, 0, 0, .5),
+    0 0 16px rgba(214, 174, 87, .22);
+}
+.nav button.active::before {
+  content: '';
+  position: absolute; top: 0; left: 22%; right: 22%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  box-shadow: 0 0 8px rgba(240, 214, 142, .8);
+  border-radius: 2px;
+}
+.nav button.active .nicon { filter: drop-shadow(0 0 8px rgba(240, 214, 142, .75)); }
+.nicon { font-size: 19px; margin-bottom: 3px; line-height: 1; }
+.nav button.battle-active {
+  background: linear-gradient(180deg, #C94848, #8E2222) !important;
+  color: #FFF !important;
+  box-shadow: 0 0 16px rgba(212, 94, 94, .55), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+#mission-badge, #level-chest-btn .badge {
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 0 8px rgba(212, 94, 94, .6);
+}
+
+/* ---------- ۶) دکمه‌ها: سلسله‌مراتب و حس فیزیکی ---------- */
+.btn-action, .btn-craft, .btn-recruit, .btn-close-full, .btn-upgrade, .btn-speedup,
+.btn-speedup-trigger, .btn-fight, .btn-rematch, .btn-buy, .btn-retreat, .btn-result-close,
+.btn-cancel-craft, .btn-epic-report, .btn-close-epic, .btn-confirm, .btn-cancel,
+.btn-debug, .btn-close-inv, .qty-btn, .p-btn, .shop-tab, .mission-claim,
+.royal-econ-action, .royal-econ-tab, .offer-btn-claim {
+  border-radius: 11px;
+  letter-spacing: .2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+}
+.btn-action, .btn-craft, .btn-recruit, .btn-close-full, .btn-epic-report, .p-btn, .royal-econ-action {
+  background: linear-gradient(180deg, #EDCB7C 0%, #D6AE57 42%, #A77A32 100%);
+  color: #2A1B05;
+  border: 1px solid rgba(255, 246, 216, .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 3px 0 rgba(0, 0, 0, .35), 0 8px 16px rgba(0, 0, 0, .42);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+}
+.btn-upgrade, .btn-buy, .btn-rematch, .btn-confirm, .mission-claim {
+  background: linear-gradient(180deg, #57C98A 0%, #45B879 45%, #237A4B 100%);
+  color: #052313;
+  border: 1px solid rgba(200, 255, 224, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 3px 0 rgba(0, 0, 0, .35), 0 8px 16px rgba(0, 0, 0, .4);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .28);
+}
+.btn-fight, .btn-cancel, .btn-close-inv, .btn-close-epic {
+  background: linear-gradient(180deg, #E07A7A 0%, #D45E5E 45%, #913838 100%);
+  color: #FFF;
+  border: 1px solid rgba(255, 210, 210, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 3px 0 rgba(0, 0, 0, .35), 0 8px 16px rgba(0, 0, 0, .4);
+}
+.btn-speedup, .btn-speedup-trigger {
+  background: linear-gradient(180deg, #63B8E8 0%, #3E8FC7 45%, #225B85 100%);
+  color: #FFF;
+  border: 1px solid rgba(200, 236, 255, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 0 rgba(0, 0, 0, .35), 0 8px 16px rgba(0, 0, 0, .4);
+}
+.btn-rematch, .btn-buy { padding-inline: 16px; }
+.btn-retreat, .btn-result-close, .btn-cancel-craft, .btn-debug {
+  background: linear-gradient(180deg, #3A5064, #243546);
+  color: #DCE8F0;
+  border: 1px solid rgba(190, 214, 232, .25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 3px 0 rgba(0, 0, 0, .3), 0 8px 14px rgba(0, 0, 0, .35);
+}
+.btn-action:disabled, .btn-craft:disabled, .btn-recruit:disabled, .btn-close-full:disabled,
+.btn-upgrade:disabled, .btn-buy:disabled, .btn-rematch:disabled, .btn-fight:disabled,
+.qty-btn:disabled, .p-btn:disabled, .royal-econ-action:disabled, .offer-btn-claim:disabled,
+.btn-speedup:disabled, .btn-speedup-trigger:disabled, .mission-claim:disabled {
+  background: linear-gradient(180deg, rgba(70, 84, 96, .85), rgba(40, 52, 63, .9));
+  border-color: rgba(255, 255, 255, .10);
+  color: #97A4AE;
+  text-shadow: none;
+  opacity: 1;
+}
+.btn-upgrade:not(:disabled), .btn-fight:not(:disabled), .mission-claim:not(:disabled) {
+  animation: ctaAlive 4.5s ease-in-out infinite alternate;
+}
+
+/* ---------- ۷) پنل‌های ساختمان ---------- */
+.upgrade-section, .farm-ui, .recruit-section, .smith-ui, .lumber-ui {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(28, 50, 70, .80), rgba(10, 21, 32, .90));
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  padding: 13px 12px;
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.upgrade-section::before, .farm-ui::before, .recruit-section::before,
+.smith-ui::before, .lumber-ui::before {
+  content: '';
+  position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 214, 142, .55), transparent);
+  pointer-events: none;
+}
+.level-text {
+  font-size: 17px;
+  color: var(--gold-light);
+  letter-spacing: .2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gold-line-soft);
+  text-shadow: 0 1px 2px #000;
+}
+.farm-stats {
+  background: linear-gradient(180deg, rgba(7, 15, 23, .72), rgba(16, 32, 46, .72));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-sm);
+  color: var(--gold-light);
+  font-size: 13.5px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .5);
+}
+.cost-box {
+  background: linear-gradient(180deg, rgba(7, 15, 23, .8), rgba(18, 36, 54, .75));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+}
+.cost-item {
+  background: rgba(0, 0, 0, .3);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 13px;
+}
+.cost-item img { width: 17px; height: 17px; }
+.progress-container {
+  height: 23px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line-soft);
+  background: linear-gradient(180deg, #060E15, #0F1E2C);
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 255, 255, .05);
+}
+.progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #237A4B, #45B879 55%, #7FE3AE);
+  box-shadow: 0 0 12px rgba(69, 184, 121, .45);
+}
+.progress-text { font-size: 11.5px; letter-spacing: .2px; }
+.farm-stats img { width: 19px; height: 19px; }
+
+/* ---------- ۸) کارت‌های مشترک ---------- */
+.craft-item, .unit-card, .shop-card, .mission-card, .crate-card, .profile-card, .msg-card {
+  position: relative;
+  background:
+    linear-gradient(145deg, rgba(34, 58, 80, .78), rgba(9, 19, 29, .92));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .06);
+  color: var(--text);
+}
+.craft-item, .unit-card, .shop-card, .mission-card {
+  padding: 11px;
+  margin-bottom: 9px;
+}
+.craft-item:hover, .unit-card:hover, .shop-card:hover, .mission-card:hover {
+  border-color: var(--gold-line);
+  background: linear-gradient(145deg, rgba(44, 72, 96, .85), rgba(12, 24, 36, .95));
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .45), 0 0 18px rgba(214, 174, 87, .16);
+}
+.craft-name, .unit-name, .shop-card-name, .crate-name {
+  color: var(--gold-light);
+  letter-spacing: .2px;
+}
+.craft-costs, .unit-stats { color: #C6D3DC; }
+.craft-time { color: #7FE3AE; }
+.unit-img, .train-unit-thumb {
+  border-radius: 12px;
+  border: 1px solid var(--gold-line);
+  background: radial-gradient(circle at 50% 30%, #2A4560, #0B1723 75%);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, .6), 0 0 12px rgba(214, 174, 87, .18);
+}
+.unit-cost { color: #E8D8B8; }
+.unit-cost img { width: 18px; height: 18px; }
+.craft-item .btn-craft, .unit-card .btn-recruit, .shop-card .btn-buy,
+.crate-card .btn-buy, .unit-card .btn-recruit {
+  min-width: 74px;
+  min-height: 40px;
+}
+
+/* ---------- ۹) مودال‌ها ---------- */
+.full-modal::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(214, 174, 87, .08), transparent 55%),
+    linear-gradient(180deg, rgba(4, 10, 16, .18), rgba(4, 10, 16, .55));
+}
+.full-modal > * { position: relative; z-index: 1; }
+.modal-header {
+  background: linear-gradient(180deg, rgba(24, 44, 63, .94), rgba(11, 23, 35, .96));
+  border: 1px solid var(--gold-line);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .55), inset 0 -1px 0 rgba(240, 214, 142, .16);
+}
+.modal-img-container {
+  background: radial-gradient(circle at 50% 35%, #2E4C68, #0A1520 78%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 3px rgba(8, 17, 26, .6), 0 0 22px rgba(214, 174, 87, .35);
+}
+.modal-title {
+  background: linear-gradient(180deg, #FFF6D8, #F0D68E 48%, #C79A45 82%, #8C6A2A);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8));
+}
+.modal-body {
+  padding: 12px 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+#modal-content {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+.modal-footer {
+  background: linear-gradient(180deg, rgba(24, 44, 63, .92), rgba(9, 19, 29, .96));
+  border: 1px solid var(--gold-line);
+  border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(240, 214, 142, .14);
+}
+
+.btn-close-full { font-weight: bold; }
+
+/* ---------- ۱۰) مودال تعداد و انبار ---------- */
+.qty-box, .inv-box {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(44, 72, 96, .65), transparent 60%),
+    linear-gradient(180deg, #142739, #08131E);
+  border: 1px solid var(--gold);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .08);
+  border-radius: var(--radius-lg);
+}
+.qty-title, .inv-title { color: var(--gold-light); letter-spacing: .5px; }
+.qty-btn {
+  background: linear-gradient(180deg, rgba(38, 64, 88, .9), rgba(12, 24, 36, .95));
+  border: 1px solid var(--gold-line-soft);
+  min-height: 44px;
+  color: var(--text);
+}
+.qty-btn.selected {
+  background: linear-gradient(180deg, #F0D68E, #C79A45);
+  color: #241703;
+  border-color: rgba(255, 246, 216, .8);
+  box-shadow: 0 0 14px rgba(240, 214, 142, .5), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.qty-details { background: rgba(3, 9, 15, .55); border: 1px solid var(--gold-line-soft); border-radius: var(--radius-sm); }
+.inv-item {
+  background: linear-gradient(180deg, rgba(30, 54, 76, .75), rgba(9, 19, 29, .9));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-sm);
+  min-height: 64px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.inv-item img { width: 26px; height: 26px; }
+.inv-item b { color: var(--gold-light); font-family: var(--font-num); }
+
+/* ---------- ۱۱) ماموریت‌ها ---------- */
+.mission-note {
+  background: rgba(7, 15, 23, .55);
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  color: #B9C7D1;
+  line-height: 1.8;
+}
+.mission-tier {
+  background:
+    linear-gradient(180deg, rgba(24, 44, 63, .72), rgba(8, 17, 26, .82));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+.mission-tier-beginner { border-inline-start: 3px solid var(--ok); }
+.mission-tier-intermediate { border-inline-start: 3px solid var(--warn); }
+.mission-tier-special { border-inline-start: 3px solid var(--err); }
+.mission-tier-head strong { font-size: 15px; letter-spacing: .2px; }
+.mission-tier-reward { color: #B9C7D1; }
+.mission-card {
+  background: linear-gradient(145deg, rgba(26, 48, 68, .65), rgba(8, 17, 26, .85));
+}
+.mission-card.done {
+  border-color: rgba(69, 184, 121, .55);
+  box-shadow: inset 0 0 0 1px rgba(69, 184, 121, .18), 0 0 16px rgba(69, 184, 121, .14);
+  animation: missionPulse 3.4s ease-in-out infinite;
+}
+.mission-icon {
+  font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  background: radial-gradient(circle at 50% 30%, rgba(214, 174, 87, .25), rgba(0, 0, 0, .25));
+  border: 1px solid var(--gold-line-soft);
+}
+.mission-title { color: var(--text); font-size: 13.5px; }
+.mission-bar { height: 9px; border: 1px solid rgba(255, 255, 255, .10); background: #06101A; }
+.mission-bar > div { background: linear-gradient(90deg, #237A4B, #45B879 70%, #7FE3AE); box-shadow: 0 0 8px rgba(69, 184, 121, .5); }
+.mission-progress { color: #9FB0BC; }
+.mission-check { color: var(--ok); }
+.mission-claim { min-height: 44px; }
+
+/* ---------- ۱۲) فروشگاه ---------- */
+.shop-header { margin-bottom: 12px; }
+.shop-balance {
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(24, 44, 63, .9), rgba(8, 17, 26, .95));
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  padding: 9px;
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+.shop-balance span {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid var(--gold-line-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--gold-light);
+}
+.shop-balance img { width: 19px; height: 19px; margin: 0; }
+.shop-tabs {
+  gap: 6px;
+  padding: 2px 2px 8px;
+  scrollbar-width: none;
+}
+.shop-tabs::-webkit-scrollbar { display: none; }
+.shop-tab {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, rgba(30, 54, 76, .9), rgba(10, 21, 32, .95));
+  border: 1px solid var(--gold-line-soft);
+  color: #C2D0DA;
+  border-radius: 11px;
+}
+.shop-tab.active {
+  background: linear-gradient(180deg, #F0D68E, #C79A45);
+  color: #241703;
+  border-color: rgba(255, 246, 216, .75);
+  box-shadow: 0 0 16px rgba(240, 214, 142, .35), inset 0 1px 0 rgba(255, 255, 255, .6);
+  transform: translateY(-1px);
+}
+.shop-card-icon { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .55)); }
+.shop-card-name { font-size: 14.5px; }
+.shop-card-desc { color: #AEBEC9; }
+.shop-card-cost { color: var(--gold-light); }
+.crate-card {
+  padding: 11px;
+  margin-bottom: 9px;
+  align-items: center;
+}
+.crate-icon {
+  width: 62px; height: 62px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 30%, rgba(214, 174, 87, .22), rgba(0, 0, 0, .25));
+  border: 1px solid var(--gold-line-soft);
+}
+.crate-meta { color: #AEBEC9; }
+.crate-cost { color: var(--gold-light); }
+
+/* ---------- ۱۳) پیشنهاد ویژه و صندوق‌ها ---------- */
+.offer-box {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(214, 174, 87, .18), transparent 55%),
+    linear-gradient(180deg, #2A1420 0%, #14202D 45%, #08121B 100%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 1px rgba(140, 60, 80, .35), 0 22px 60px rgba(0, 0, 0, .8), 0 0 42px rgba(214, 174, 87, .18);
+  border-radius: var(--radius-lg);
+}
+.offer-box::before {
+  content: '';
+  position: absolute; inset: 6px;
+  border: 1px solid rgba(240, 214, 142, .25);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.offer-title { color: var(--gold-light); letter-spacing: .4px; text-shadow: 0 2px 8px rgba(0, 0, 0, .7); }
+.offer-task {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .28));
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  min-height: 44px;
+}
+.offer-task.done {
+  background: linear-gradient(180deg, rgba(69, 184, 121, .18), rgba(0, 0, 0, .25));
+  border-color: rgba(69, 184, 121, .55);
+  color: #B9F2D2;
+}
+.offer-task-count { color: var(--gold-light); }
+.offer-reward-box {
+  background: radial-gradient(120% 100% at 50% 0%, rgba(214, 174, 87, .18), rgba(0, 0, 0, .32));
+  border: 1px dashed var(--gold-line);
+  border-radius: var(--radius-md);
+}
+.offer-btn-claim { font-size: 16px; min-height: 48px; }
+.offer-close {
+  color: #D9C9A8;
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid var(--gold-line-soft);
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+}
+.chest-img-anim { filter: drop-shadow(0 0 34px rgba(214, 174, 87, .65)); }
+.chest-reward-title { color: var(--gold-light); }
+.chest-reward-text { background: rgba(7, 15, 23, .72); border: 1px solid var(--gold-line); border-radius: var(--radius-md); }
+
+/* ---------- ۱۴) نبرد: انتخاب هدف، رویارویی، نتیجه ---------- */
+.vs-screen { background: radial-gradient(circle at 50% 40%, #101F2D, #050C14 75%); }
+.vs-half.blue { background: radial-gradient(circle at 58% 30%, #1E5F80, #08222F 72%); }
+.vs-half.red { background: radial-gradient(circle at 42% 30%, #8E2438, #320A15 72%); }
+.vs-half.blue::after, .vs-half.red::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(1px 1px at 30% 24%, rgba(255, 255, 255, .45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 62% 42%, rgba(255, 255, 255, .25), transparent 60%),
+    radial-gradient(1px 1px at 44% 72%, rgba(255, 255, 255, .30), transparent 60%);
+  opacity: .7;
+}
+.vs-screen::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 46%, rgba(0, 0, 0, .55));
+}
+.vs-content { position: relative; z-index: 3; }
+.vs-portrait-wrap { filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .6)); }
+.vs-portrait { border-width: 3px; }
+.vs-side.player .vs-portrait { border-color: #8FDFFF; box-shadow: 0 0 0 3px rgba(54, 192, 199, .25), 0 0 34px rgba(54, 192, 199, .45); }
+.vs-side.enemy .vs-portrait { border-color: #FFB3B3; box-shadow: 0 0 0 3px rgba(212, 94, 94, .25), 0 0 34px rgba(212, 94, 94, .45); }
+.vs-badge {
+  background: linear-gradient(180deg, #F0D68E, #C79A45);
+  color: #241703;
+  border: 2px solid rgba(255, 246, 216, .75);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .5);
+}
+.vs-name { font-weight: bold; letter-spacing: .3px; }
+.vs-chip {
+  background: rgba(5, 12, 18, .62);
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: #E9F1F6;
+}
+.vs-timer { border-color: var(--gold-line); background: rgba(5, 12, 18, .7); box-shadow: 0 0 16px rgba(214, 174, 87, .25); }
+.vs-bar {
+  height: 13px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: linear-gradient(90deg, #7A1E32, #D45E5E);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .55);
+}
+.vs-bar > div { background: linear-gradient(90deg, #1C7E92, #36C0C7 70%, #8FE7EC); box-shadow: 0 0 12px rgba(54, 192, 199, .55); }
+.vs-actions button { min-height: 50px; }
+.btn-retreat { color: #D8E4EC; }
+
+.result-screen.victory { background: radial-gradient(circle at 50% 18%, #17362A, #050C14 76%); }
+.result-screen.defeat { background: radial-gradient(circle at 50% 18%, #3A1016, #050C14 76%); }
+.result-banner {
+  background: linear-gradient(180deg, #FFF6D8, #F0D68E 50%, #C79A45);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .7));
+}
+.result-screen.defeat .result-banner {
+  background: linear-gradient(180deg, #FFD7D7, #E58A8A 50%, #B04A4A);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.result-sub { color: #B9C7D1; }
+.stat-card {
+  background: linear-gradient(180deg, rgba(28, 50, 70, .75), rgba(8, 17, 26, .9));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.stat-label { color: #A7B8C4; }
+.stat-value { color: var(--gold-light); }
+.result-box {
+  background: linear-gradient(180deg, rgba(28, 50, 70, .78), rgba(8, 17, 26, .9));
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+}
+.result-log {
+  background: rgba(4, 10, 16, .55);
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  width: 100%; max-width: 400px;
+}
+.log-line { border-bottom: 1px solid rgba(255, 255, 255, .05); color: #CFDCE4; }
+.log-line:last-child { border-bottom: none; }
+.epic-report-box {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(214, 174, 87, .16), transparent 55%),
+    linear-gradient(180deg, #241A12, #0B1723 70%);
+  border: 1px solid var(--gold);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .85), 0 0 40px rgba(214, 174, 87, .15);
+}
+.epic-title { color: var(--gold-light); }
+.epic-section { background: rgba(4, 10, 16, .5); border: 1px solid var(--gold-line-soft); }
+.epic-section-title { color: var(--gold-light); }
+
+/* هدف PvE */
+#modal-content .pve-img-wrap {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .55), 0 0 26px rgba(214, 174, 87, .20) !important;
+}
+
+/* ---------- ۱۵) صرافی، اقتصاد سلطنتی، پروفایل ---------- */
+.royal-econ-head {
+  background: linear-gradient(180deg, rgba(214, 174, 87, .14), rgba(8, 17, 26, .35));
+  border: 1px solid var(--gold-line-soft);
+}
+.royal-econ-title { color: var(--gold-light); }
+.royal-econ-res {
+  background: linear-gradient(180deg, rgba(28, 50, 70, .7), rgba(8, 17, 26, .9));
+  border: 1px solid var(--gold-line-soft);
+}
+.royal-econ-res.selected { border-color: var(--gold); box-shadow: 0 0 14px rgba(214, 174, 87, .22); }
+.royal-econ-panel { background: rgba(8, 17, 26, .62); border: 1px solid var(--gold-line-soft); }
+.royal-econ-tab { background: rgba(0, 0, 0, .35); border: 1px solid var(--gold-line-soft); color: #D7C9AD; min-height: 34px; }
+.royal-econ-tab.active { background: rgba(214, 174, 87, .18); border-color: var(--gold); color: var(--gold-light); }
+.profile-card {
+  background: linear-gradient(160deg, rgba(34, 58, 80, .78), rgba(8, 17, 26, .92));
+  border: 1px solid var(--gold-line-soft);
+}
+.profile-card.selected { border: 2px solid var(--ok); box-shadow: 0 0 16px rgba(69, 184, 121, .32); }
+.profile-card img { border-color: var(--gold); box-shadow: 0 0 14px rgba(214, 174, 87, .3); }
+.profile-card .p-name { color: var(--gold-light); }
+.profile-card .p-btn { background: linear-gradient(180deg, #EDCB7C, #A77A32); color: #2A1B05; border-radius: 9px; min-height: 36px; }
+
+/* ---------- ۱۶) پیغام‌ها و ابزارهای کمکی ---------- */
+.msg-card { padding: 10px; border-radius: var(--radius-md); }
+.msg-card.unread { border-color: var(--gold-line); box-shadow: 0 0 14px rgba(214, 174, 87, .16); }
+.msg-title { color: var(--gold-light); }
+.msg-text { color: #C2D0DA; }
+.msg-time { color: #7F909C; }
+#toast {
+  background: linear-gradient(180deg, rgba(34, 58, 80, .98), rgba(10, 21, 32, .98));
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 18px rgba(214, 174, 87, .18);
+  font-size: 13px;
+  padding: 10px 18px;
+}
+#toast.error {
+  background: linear-gradient(180deg, rgba(70, 22, 26, .98), rgba(30, 10, 12, .98));
+  border-color: var(--err);
+  color: #FFC9C9;
+}
+.speedup-card {
+  background: linear-gradient(180deg, rgba(30, 54, 76, .7), rgba(8, 17, 26, .9));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-sm);
+  min-height: 44px;
+}
+.speedup-card .s-name { color: var(--text); }
+.speedup-card .s-count { color: var(--gold-light); }
+.btn-speedup-trigger { font-size: 12.5px; }
+
+/* ---------- ۱۷) بازارچهٔ هوشمند: تنظیمات و حالت شب ---------- */
+.settings-stack { width: 100%; max-width: 420px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; text-align: right; }
+.settings-card {
+  background: linear-gradient(180deg, rgba(28, 50, 70, .68), rgba(8, 17, 26, .9));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-md);
+  padding: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.settings-card.danger { border-color: rgba(212, 94, 94, .4); }
+.settings-title {
+  color: var(--gold-light);
+  font-size: 15px;
+  margin-bottom: 9px;
+  display: flex; align-items: center; gap: 6px;
+}
+.settings-hint { color: #9FB0BC; font-size: 11.5px; line-height: 1.7; margin-bottom: 8px; }
+.settings-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.settings-row > * { flex: 1 1 auto; }
+.settings-row > .btn-action { margin: 0; }
+.settings-input {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--gold-line-soft);
+  background: #07121C;
+  color: var(--text);
+  font-family: var(--font-persian);
+  min-width: 0;
+}
+.settings-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(214, 174, 87, .18); }
+.settings-range { width: 100%; accent-color: #D6AE57; height: 28px; }
+.settings-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(3, 9, 15, .45);
+  border: 1px solid var(--gold-line-soft);
+  color: var(--text);
+  font-family: var(--font-persian);
+  font-size: 13px;
+  cursor: pointer;
+}
+.settings-toggle .state {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--ok);
+  border: 1px solid rgba(69, 184, 121, .45);
+  background: rgba(69, 184, 121, .12);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.settings-toggle.off .state { color: #E0A2A2; border-color: rgba(212, 94, 94, .45); background: rgba(212, 94, 94, .12); }
+.settings-toggle .knob {
+  width: 38px; height: 22px; border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .18);
+  position: relative; flex: 0 0 38px;
+}
+.settings-toggle .knob::after {
+  content: '';
+  position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #9FB0BC;
+  transition: all .2s ease;
+}
+.settings-toggle:not(.off) .knob { background: rgba(69, 184, 121, .35); border-color: rgba(69, 184, 121, .5); }
+.settings-toggle:not(.off) .knob::after { left: 18px; background: #B9F2D2; box-shadow: 0 0 8px rgba(69, 184, 121, .8); }
+
+/* ---------- ۱۸) جدول برترین‌ها ---------- */
+.leaderboard { width: 100%; display: flex; flex-direction: column; gap: 9px; padding-bottom: 20px; }
+.leader-hero {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(214, 174, 87, .18), transparent 60%),
+    linear-gradient(180deg, rgba(34, 58, 80, .8), rgba(8, 17, 26, .92));
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-panel);
+  margin-bottom: 4px;
+}
+.leader-hero .lh-title { font-size: 18px; color: var(--gold-light); letter-spacing: .3px; }
+.leader-hero .lh-sub { font-size: 12px; color: #B9C7D1; margin-top: 4px; line-height: 1.7; }
+.leader-hero .lh-league { font-size: 12.5px; font-weight: bold; margin-top: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; background: rgba(0, 0, 0, .35); border: 1px solid var(--gold-line-soft); }
+.leader-hero .lh-note { font-size: 10.5px; color: #8194A0; margin-top: 6px; }
+.leader-row {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(145deg, rgba(28, 50, 70, .62), rgba(8, 17, 26, .9));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-md);
+  padding: 9px 10px;
+  text-align: right;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .32);
+}
+.leader-row.top { border-color: var(--gold-line); background: linear-gradient(145deg, rgba(46, 72, 94, .75), rgba(10, 21, 32, .92)); }
+.leader-row.me { border-color: rgba(69, 184, 121, .6); box-shadow: 0 0 16px rgba(69, 184, 121, .22); }
+.leader-rank {
+  width: 34px; text-align: center;
+  font-family: var(--font-num);
+  font-size: 18px; font-weight: bold;
+  color: #B9C7D1;
+}
+.leader-row.top .leader-rank { color: var(--gold-light); font-size: 20px; }
+.leader-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--gold-line);
+  object-fit: cover; background: #0B1723;
+  flex: 0 0 44px;
+}
+.leader-row.top .leader-avatar { border-color: var(--gold); box-shadow: 0 0 12px rgba(214, 174, 87, .35); }
+.leader-row.me .leader-avatar { border-color: var(--ok); }
+.leader-info { flex: 1; min-width: 0; }
+.leader-name { font-size: 14.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leader-row.me .leader-name { color: #A9EFC9; }
+.leader-name .lvl { font-size: 11px; color: #9FB0BC; }
+.leader-meta { font-size: 11.5px; color: #E0A2A2; margin-top: 3px; }
+.leader-meta b { color: #FFC9C9; font-family: var(--font-num); }
+.leader-prize { font-size: 10px; color: var(--gold-light); margin-top: 2px; }
+
+/* ---------- ۱۹) کارت‌های تحقیق معبد ---------- */
+.research-card {
+  background: linear-gradient(180deg, rgba(28, 50, 70, .68), rgba(8, 17, 26, .9));
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+}
+.research-card.active { border-color: rgba(169, 129, 232, .55); box-shadow: 0 0 18px rgba(169, 129, 232, .16); }
+.research-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; }
+.research-name { font-family: var(--font-persian); color: var(--gold-light); font-size: 15.5px; display: flex; align-items: center; gap: 6px; }
+.research-bonus { font-size: 12px; color: #7FE3AE; background: rgba(69, 184, 121, .12); border: 1px solid rgba(69, 184, 121, .3); border-radius: 999px; padding: 2px 9px; }
+.research-dots { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+.research-dot { width: 13px; height: 13px; border-radius: 50%; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5); }
+.research-dot.on { background: radial-gradient(circle at 35% 30%, #FFF1C9, #D6AE57 60%, #8C6A2A); border-color: rgba(255, 246, 216, .6); box-shadow: 0 0 8px rgba(214, 174, 87, .55); }
+.research-card .btn-craft { width: 100%; font-size: 12.5px; min-height: 42px; }
+
+/* ---------- ۲۰) دسترس‌پذیری و حرکت ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #gameMap, .map-ambient .fx, .map-light, .map-light::after, .building,
+  .notif-icon, .notif-icon::after, .btn-upgrade:not(:disabled),
+  .btn-fight:not(:disabled), .mission-claim:not(:disabled),
+  .mission-card.done, .btn-plus {
+    animation: none !important;
+  }
+  .craft-item, .unit-card, .shop-card, .mission-card, .nav button,
+  .building, .btn-action, .btn-upgrade, .btn-fight {
+    transition: none !important;
+  }
+}
+
+/* ---------- ۲۱) واکنش‌گرایی ---------- */
+@media (max-width: 430px) {
+  .commander-name { font-size: 12.5px; }
+  .commander-name span { font-size: 9.5px; }
+  .castle-chip { display: none; }
+  .player-profile { gap: 4px; }
+  .power-badge, .level-badge { font-size: 10.5px; padding: 2px 6px; }
+  .profile-avatar { width: 38px; height: 38px; }
+  .btn-inv { width: 34px; height: 34px; border-radius: 9px; }
+  .btn-inv img { width: 21px !important; height: 21px !important; }
+  .res-item { font-size: 11px; padding: 3px 8px 3px 4px; min-height: 28px; }
+  .res-item img { width: 17px !important; height: 17px !important; }
+  .nav button { font-size: 9.5px; min-height: 50px; }
+  .nicon { font-size: 17px; }
+  .modal-title { font-size: clamp(18px, 5.4vw, 24px); }
+  .modal-img-container { width: 58px; height: 58px; left: 10px; }
+  .modal-header { min-height: 78px; padding: calc(12px + env(safe-area-inset-top)) 12px 12px; }
+  .modal-title { padding-left: 70px; }
+  #modal-content { max-width: 100%; }
+  .shop-card-icon, .shop-card-icon img { width: 46px; height: 46px; }
+  .unit-img { width: 52px; height: 52px; }
+  .craft-item, .unit-card, .shop-card { gap: 8px; }
+  .qty-box, .inv-box { width: 94%; padding: 16px; }
+  .offer-box { padding: 16px; }
+  .leader-avatar { width: 40px; height: 40px; flex-basis: 40px; }
+}
+
+@media (max-width: 365px) {
+  .brand .en { letter-spacing: 1.5px; }
+  .resource-bar { gap: 4px; padding: 6px 7px; }
+  .res-item { font-size: 10.5px; }
+  .nav button { font-size: 8.8px; }
+  .nicon { font-size: 16px; }
+  .btn-plus { width: 18px; height: 18px; font-size: 12px; }
+  .stage { padding: 4px 8px 6px; }
+  .player-header { padding: 6px 8px; }
+  .commander-name { font-size: 11.5px; }
+  .stat-value { font-size: 16px; }
+  .stat-label { font-size: 10px; }
+}
+
+@media (min-width: 768px) {
+  .brand { padding-top: calc(12px + env(safe-area-inset-top)); }
+  .player-header { padding: 9px 22px; }
+  .resource-bar { padding: 9px 18px; }
+  .stage { padding: 10px 24px 12px; }
+  .nav button { min-height: 60px; font-size: 12px; }
+  .nicon { font-size: 22px; }
+  .full-modal { align-items: stretch; }
+  .modal-header, .modal-footer { margin-inline: 12%; }
+  .modal-body { padding: 16px 12px; }
+  .qty-box { max-width: 420px; }
+  .leaderboard { max-width: 620px; margin-inline: auto; }
+}
+
+/* صفحه‌های کوتاه (لندسکیپ گوشی) */
+@media (max-height: 560px) and (orientation: landscape) {
+  .brand { padding-top: 4px; padding-bottom: 0; }
+  .brand .fa { display: none; }
+  .player-header { padding: 4px 10px; }
+  .xp-bar-container { height: 12px; }
+  .map { width: min(70%, max(200px, calc(100dvh - 182px))); }
+  .nav button { min-height: 44px; }
+  .nicon { font-size: 16px; margin-bottom: 1px; }
+}
+
+/* ---------- ۲۲) حالت شب (گزینهٔ بصری، نه چرخهٔ بازی) ---------- */
+body.theme-night .stage::before {
+  background:
+    radial-gradient(62% 52% at 50% 0%, rgba(120, 170, 255, .12), transparent 72%),
+    radial-gradient(48% 42% at 50% 100%, rgba(20, 60, 120, .18), transparent 76%);
+}
+/* شب: تصویر map.png + نورپردازی سیاه‌آلود و سرد (بدون هیچ هالهٔ طلایی) */
+body.theme-night .map::before {
+  background-image: url('ghost/map.png');
+  filter: brightness(.86) saturate(.76) contrast(1.03) hue-rotate(-6deg);
+}
+/* تاریکی شب ۲۰٪ کم‌تر شد (ضریب ۰٫۸ روی شفافیت لایه‌ها) تا جزئیات نقشه دیده شود */
+body.theme-night .map::after {
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(1, 4, 10, .59) 100%),
+    linear-gradient(180deg, rgba(2, 6, 16, .42), rgba(2, 6, 16, .11) 34%, rgba(2, 6, 16, .19) 70%, rgba(1, 4, 10, .50));
+}
+body.theme-night .building {
+  filter: brightness(.79) saturate(.84) contrast(1.03) drop-shadow(0 0 6px rgba(8, 14, 26, .5)) drop-shadow(0 7px 10px rgba(0, 0, 0, .72));
+}
+body.theme-night .building:hover {
+  filter: brightness(.86) saturate(.92) drop-shadow(0 0 12px rgba(90, 130, 190, .35)) drop-shadow(0 7px 10px rgba(0, 0, 0, .75));
+}
+body.theme-night .map-ambient {
+  background:
+    radial-gradient(42% 32% at 48% 40%, rgba(70, 110, 170, .16), transparent 72%),
+    radial-gradient(30% 24% at 22% 58%, rgba(36, 62, 104, .18), transparent 74%),
+    radial-gradient(30% 24% at 76% 48%, rgba(120, 165, 220, .10), transparent 72%),
+    radial-gradient(26% 22% at 44% 74%, rgba(12, 22, 40, .28), transparent 74%);
+}
+body.theme-night .map-light {
+  opacity: .5;
+  background:
+    radial-gradient(48% 38% at var(--sun1-x, 50%) var(--sun1-y, 34%), rgba(150, 190, 240, .10), transparent 74%),
+    radial-gradient(40% 32% at var(--sun2-x, 74%) var(--sun2-y, 64%), rgba(60, 110, 180, .09), transparent 76%);
+  box-shadow: inset 0 0 30px rgba(4, 10, 20, .55), inset 0 0 0 1px rgba(160, 200, 255, .07);
+}
+body.theme-night .map-light::after {
+  background: linear-gradient(100deg, transparent, rgba(180, 215, 255, .10) 45%, rgba(180, 215, 255, .04) 55%, transparent);
+}
+body.theme-night .fx-fireflies {
+  background-image:
+    radial-gradient(2px 2px at 18% 64%, rgba(190, 220, 255, .55), transparent 60%),
+    radial-gradient(2px 2px at 66% 38%, rgba(190, 220, 255, .45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 82% 72%, rgba(140, 190, 255, .4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 38% 84%, rgba(160, 200, 255, .35), transparent 60%);
+}
+body.theme-night .fx-glow { background: radial-gradient(circle, rgba(90, 140, 200, .18), transparent 70%); }
+body.theme-night .fx-smoke { background: radial-gradient(circle, rgba(190, 205, 220, .28), rgba(190, 205, 220, 0) 70%); }
+body.theme-night .theme-toggle .state { color: var(--gold-light); border-color: var(--gold-line); background: rgba(214, 174, 87, .12); }
+
+/* ---------- ۲۳) حالت مخفی‌شدن صفحه ---------- */
+body.page-hidden #gameMap,
+body.page-hidden .map-ambient .fx,
+body.page-hidden .map-light,
+body.page-hidden .map-light::after,
+body.page-hidden .building,
+body.page-hidden .btn-upgrade:not(:disabled),
+body.page-hidden .btn-fight:not(:disabled) {
+  animation-play-state: paused !important;
+}
+
+/* کارت‌های نمایشی (بدون کلیک) در دفتر اقتصاد سلطنتی */
+.royal-econ-res.static { cursor: default; }
+.royal-econ-res.static:active { transform: none; }
+
+/* ============================================================
+   ۲۴) استایل سفید / سیاه — انتخاب کاربر در تنظیمات
+   رنگ متن‌ها و پنل‌ها هم‌گام با همین کلاس است تا هیچ‌جا
+   متن سفید روی پس‌زمینهٔ سفید یا متن تیره روی پنل تیره نیفتد.
+   ============================================================ */
+body.style-light {
+  color-scheme: light;
+  --bg-0: #FFFFFF;
+  --bg-1: #F7F7F7;
+  --bg-2: #F0F0F0;
+  --panel-0: rgba(255, 255, 255, .96);
+  --panel-1: rgba(255, 255, 255, .97);
+  --gold: #A6762A;
+  --gold-light: #8A5F1C;
+  --gold-deep: #6B4712;
+  --gold-line: rgba(140, 100, 40, .38);
+  --gold-line-soft: rgba(140, 100, 40, .20);
+  --text: #1B2A36;
+  --muted: #4A5B68;
+  --line: rgba(140, 100, 40, .32);
+  --shadow-panel: 0 8px 20px rgba(90, 70, 35, .16), inset 0 1px 0 rgba(255, 255, 255, .85);
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(214, 174, 87, .08), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 45%, #F7F7F7 100%);
+  color: var(--text);
+}
+body.style-light::before { opacity: 0; }
+
+/* هدر و نوارها */
+body.style-light .brand { background: linear-gradient(180deg, rgba(255, 255, 255, .92), transparent); }
+body.style-light .brand .fa { color: #7A6234; }
+body.style-light .player-header { background: linear-gradient(180deg, #FFFFFF, #F5F5F5); border-color: var(--gold-line); box-shadow: 0 3px 10px rgba(90, 70, 35, .12); }
+body.style-light .commander-name, body.style-light .commander-name span { color: var(--text); }
+body.style-light .commander-name span { color: var(--muted); }
+body.style-light .power-badge { background: #FFF8E8; color: #8A5F1C; border-color: var(--gold-line); }
+body.style-light .resource-bar { background: linear-gradient(180deg, #FFFFFF, #F0F0F0); border-color: var(--gold-line); }
+body.style-light .res-item { background: rgba(255, 255, 255, .9); border-color: rgba(140, 100, 40, .35); }
+body.style-light .res-item span { color: var(--text); }
+body.style-light .xp-bar-container { background: #EAEAEA; border-color: var(--gold-line); }
+body.style-light .nav { background: linear-gradient(180deg, #FFFFFF, #F0F0F0); border-color: var(--gold-line); box-shadow: 0 -3px 12px rgba(90, 70, 35, .12); }
+body.style-light .nav button { color: #5A6772; }
+body.style-light .btn-inv { background: #FFFFFF; border-color: var(--gold-line); }
+
+/* پنل‌ها و مودال‌ها */
+body.style-light .full-modal { background: #FFFFFF !important; color: var(--text); }
+body.style-light .modal-header, body.style-light .modal-footer {
+  background: rgba(255, 255, 255, .94); border-color: var(--gold-line); color: var(--text);
+  box-shadow: 0 4px 14px rgba(90, 70, 35, .14);
+}
+body.style-light .modal-title { color: #8A5F1C; }
+body.style-light .modal-body { color: var(--text); }
+body.style-light .btn-close-full { background: linear-gradient(180deg, #FFFFFF, #F0F0F0); color: #7A4A1F; border-color: var(--gold-line); }
+
+/* کارت‌ها */
+body.style-light .mission-note { background: rgba(255, 255, 255, .9); color: var(--muted); border-color: var(--gold-line-soft); }
+body.style-light .mission-tier { background: linear-gradient(180deg, #FFFFFF, #F6EFE1); border-color: var(--gold-line-soft); box-shadow: 0 4px 12px rgba(90, 70, 35, .10); }
+body.style-light .mission-tier-head { color: #8A5F1C; }
+body.style-light .mission-tier-reward { color: var(--muted); }
+body.style-light .mission-card { background: linear-gradient(145deg, #FFFFFF, #F7F1E5); border-color: var(--gold-line-soft); color: var(--text); }
+body.style-light .mission-title { color: var(--text); }
+body.style-light .mission-progress { color: var(--muted); }
+body.style-light .mission-icon { background: radial-gradient(circle at 50% 30%, rgba(214, 174, 87, .28), rgba(255, 255, 255, .5)); border-color: var(--gold-line-soft); }
+body.style-light .craft-item, body.style-light .unit-card, body.style-light .shop-card,
+body.style-light .crate-card, body.style-light .profile-card, body.style-light .msg-card,
+body.style-light .speedup-card { background: linear-gradient(145deg, #FFFFFF, #F7F1E5); border-color: var(--gold-line-soft); color: var(--text); }
+body.style-light .craft-name, body.style-light .unit-name, body.style-light .shop-card-name,
+body.style-light .crate-name, body.style-light .speedup-card .s-name { color: var(--text); }
+body.style-light .cost-item, body.style-light .unit-stats, body.style-light .craft-costs,
+body.style-light .level-text, body.style-light .farm-stats div, body.style-light .stat-label { color: #3D4D59 !important; }
+body.style-light .msg-text { color: var(--muted); }
+body.style-light .msg-card.unread { background: #FFFFFF; border-color: var(--gold-line); }
+body.style-light .msg-card.unread .msg-title { color: #8A5F1C; }
+body.style-light .crate-meta, body.style-light .muted, body.style-light .dim { color: var(--muted); }
+body.style-light .offer-box, body.style-light .qty-box, body.style-light .inv-box { background: #FFFFFF; color: var(--text); border-color: var(--gold-line); }
+body.style-light .qty-details, body.style-light .inv-item, body.style-light .offer-task { background: #F5F5F5; color: #3D4D59; border-color: #EAEAEA; }
+body.style-light .qty-btn { background: #F0F0F0; color: var(--text); border-color: #DCCFB6; }
+body.style-light .profile-card .p-price { color: var(--muted); }
+body.style-light .settings-card { background: rgba(255, 255, 255, .95); border-color: var(--gold-line-soft); color: var(--text); }
+body.style-light .settings-title { color: #8A5F1C; }
+body.style-light .settings-hint { color: var(--muted); }
+body.style-light .settings-input { background: #FFFFFF; color: var(--text); border-color: var(--gold-line); }
+body.style-light .settings-toggle { background: #F5F5F5; color: var(--text); border-color: var(--gold-line-soft); }
+body.style-light .settings-toggle .state { color: #8A5F1C; background: rgba(214, 174, 87, .16); border-color: var(--gold-line-soft); }
+
+/* دفتر اقتصاد سلطنتی */
+body.style-light .royal-econ-title { color: #8A5F1C; }
+body.style-light .royal-econ-sub, body.style-light .royal-econ-meta { color: var(--muted); }
+body.style-light .royal-econ-section-title { color: #8A5F1C; }
+body.style-light .royal-econ-panel { background: rgba(255, 255, 255, .94); border-color: var(--gold-line-soft); box-shadow: 0 3px 10px rgba(90, 70, 35, .08); }
+body.style-light .royal-econ-panel-title { color: #8A5F1C; }
+body.style-light .royal-econ-row { color: var(--text); border-color: rgba(140, 100, 40, .14); }
+body.style-light .royal-econ-res { background: rgba(255, 255, 255, .96); border-color: var(--gold-line-soft); color: var(--text); }
+body.style-light .royal-econ-res-name { color: var(--muted); }
+body.style-light .royal-econ-res-amount { color: var(--text); }
+body.style-light .royal-econ-bar { background: #EAEAEA; border-color: rgba(140, 100, 40, .2); }
+
+/* سایر بخش‌ها */
+body.style-light .upgrade-section, body.style-light .farm-ui, body.style-light .recruit-section,
+body.style-light .smith-ui, body.style-light .lumber-ui { background: rgba(255, 255, 255, .94); border-color: var(--gold-line); color: var(--text); }
+body.style-light #toast { background: #FFFFFF; color: #8A5F1C; border-color: var(--gold-line); }
+body.style-light .btn-upgrade, body.style-light .btn-recruit, body.style-light .btn-craft,
+body.style-light .btn-buy, body.style-light .btn-action, body.style-light .offer-btn-claim { color: #FFFFFF; }
+body.style-light .notif-icon { color: #FFFFFF; }
+
+/* ============================================================
+   ۲۵) دسته‌بندی مأموریت‌ها (چهار دکمه بالای صفحه)
+   ============================================================ */
+.mission-cat-tabs {
+  position: sticky; top: 0; z-index: 6;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  margin: 0 0 10px; padding: 6px;
+  background: rgba(6, 14, 22, .92);
+  border: 1px solid var(--gold-line-soft);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.mission-cat-tab {
+  min-height: 38px; padding: 6px 4px;
+  font-family: var(--font-persian); font-size: 13px;
+  color: #B9C7D1; background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(214, 174, 87, .22); border-radius: 10px;
+  cursor: pointer; transition: color .15s, background .15s, border-color .15s;
+}
+.mission-cat-tab.active {
+  color: #10161C; font-weight: bold;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-deep));
+  border-color: var(--gold-light);
+  box-shadow: 0 0 12px rgba(214, 174, 87, .3);
+}
+body.style-light .mission-cat-tabs { background: rgba(255, 255, 255, .96); border-color: var(--gold-line-soft); }
+body.style-light .mission-cat-tab { color: #4A5B68; background: #F5F5F5; border-color: rgba(140, 100, 40, .22); }
+
+/* ============================================================
+   ۲۶) پایداری چیدمان مأموریت‌ها (حذف پرش صفحه)
+   ============================================================ */
+#missions-list { width: 100%; display: flex; flex-direction: column; }
+.mission-card {
+  min-height: 62px;
+  contain: layout style;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.mission-card:hover { transform: none; }
+.mission-bar > div { transition: none; }
+.mission-info { min-width: 0; }
+.mission-claim { margin-top: 4px; }
+
+/* ============================================================
+   ۲۷) بهینه‌سازی رندر گرافیک (همان ظاهر، هزینهٔ کمتر)
+   ============================================================ */
+.map { contain: layout; }
+.building { will-change: transform; backface-visibility: hidden; }
+.map-light { will-change: opacity; }
+.fx-fireflies, .map-magic-wind { will-change: opacity, transform; }
+.wind-orb { will-change: transform, opacity; }
+/* بلور پشت پنل‌ها حذف شد؛ همان ظاهر با پس‌زمینهٔ تقریباً مات و هزینهٔ بسیار کمتر */
+.modal-header, .modal-footer {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  background: rgba(10, 20, 30, .96);
+}
+.upgrade-section, .farm-ui, .recruit-section, .smith-ui, .lumber-ui,
+.royal-econ-panel, .settings-card {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+#quantityModal, #inventoryModal, .chest-anim-overlay, .epic-report-overlay {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.mission-cat-tabs { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* پالس دائمی روی کارت مأموریت حذف شد؛ درخشش ثابت همان حس را می‌دهد */
+.mission-card.done { animation: none !important; }
+.map-light::after { animation-name: mapLightSweep; animation-timing-function: linear; }
+@keyframes mapLightSweep { 0% { transform: translateX(-10%) rotate(var(--sun-tilt, 14deg)); } 100% { transform: translateX(310%) rotate(var(--sun-tilt, 14deg)); } }
+
+/* ============================================================
+   ۲۸) نورپردازی طلایی روز (شب طبق بخش ۲۳ سرد و سیاه‌آلود است)
+   ============================================================ */
+body.theme-day .map-light {
+  background:
+    radial-gradient(50% 40% at var(--sun1-x, 50%) var(--sun1-y, 32%), rgba(255, 226, 150, .30), transparent 72%),
+    radial-gradient(42% 34% at var(--sun2-x, 74%) var(--sun2-y, 62%), rgba(255, 196, 96, .20), transparent 74%);
+  box-shadow: inset 0 0 34px rgba(255, 214, 130, .14), inset 0 0 0 1px rgba(255, 226, 160, .12);
+}
+body.theme-day .map-ambient {
+  background:
+    radial-gradient(40% 30% at 48% 38%, rgba(255, 208, 120, .20), transparent 70%),
+    radial-gradient(28% 22% at 22% 56%, rgba(255, 190, 90, .15), transparent 72%),
+    radial-gradient(30% 24% at 76% 48%, rgba(255, 226, 160, .13), transparent 72%),
+    radial-gradient(24% 20% at 42% 70%, rgba(255, 196, 96, .13), transparent 72%);
+}
+body.theme-day .fx-glow { background: radial-gradient(circle, rgba(255, 206, 120, .28) 0%, rgba(255, 196, 96, .11) 40%, transparent 72%); }
+body.theme-day .map::before { filter: saturate(1.04) brightness(1.02); }
+/* بلور گران‌قیمت روی هاله‌های متحرک حذف شد؛ گرادیان خودش نرم است */
+.fx-glow { filter: none !important; }
+
+/* ============================================================
+   ۲۹) نیروی جادویی روی نقشه — باد پیچان و مارپیچ که از روی
+   ساختمان‌ها و نقشه می‌گذرد (فقط ظاهر؛ هیچ تگی به منطق بازی ندارد)
+   ============================================================ */
+.map-magic-wind {
+  position: absolute; inset: 0; z-index: 7;
+  width: 100%; height: 100%;
+  pointer-events: none; overflow: hidden;
+  border-radius: 20px;
+  color: rgba(255, 228, 156, .92);
+  mix-blend-mode: screen;
+  opacity: .85;
+}
+.map-magic-wind .wind-orb {
+  will-change: transform, opacity;
+  position: absolute; left: 50%; top: 50%;
+  width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFDF2, #FFE9A8 45%, rgba(255, 214, 110, .18) 70%, transparent 72%);
+  box-shadow: 0 0 4px rgba(255, 244, 200, .9), 0 0 10px currentColor;
+  will-change: transform, opacity;
+  pointer-events: none;
+  opacity: 0;
+}
+.map-magic-wind .wind-orb.is-live { animation: windOrbIn 1.2s ease-out both; }
+.map-magic-wind .wind-orb--2 { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+.map-magic-wind .wind-orb--3 { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
+@keyframes windOrbIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+/* شب: نور باد سرد و آبی‌فام می‌شود، نه طلایی */
+body.theme-night .map-magic-wind { color: rgba(158, 206, 255, .9); opacity: .72; }
+body.theme-night .map-magic-wind .wind-orb {
+  background: radial-gradient(circle at 35% 35%, #F7FCFF, #DDF0FF 45%, rgba(158, 206, 255, .18) 70%, transparent 72%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-magic-wind { display: none; }
+}
+
+/* ============================================================
+   ۳۰) نوار پایین صفحه — هر دکمه رنگ، طرح و نور جادویی خودش
+   ============================================================ */
+.nav button {
+  --nav-a: #FFD98A; --nav-b: #A9761F; --nav-accent: #F5C66B;
+  --nav-glow: rgba(245, 198, 107, .34); --nav-ink: #FFF4D2;
+  position: relative; isolation: isolate;
+}
+.nav button[data-nav="نبرد"] { --nav-a: #FF9B6E; --nav-b: #7E1C1C; --nav-accent: #FF8A5C; --nav-glow: rgba(255, 96, 64, .42); --nav-ink: #FFE6D5; }
+.nav button[data-nav="برترین‌ها"] { --nav-a: #C79BFF; --nav-b: #3B1E68; --nav-accent: #B98CFF; --nav-glow: rgba(160, 110, 255, .42); --nav-ink: #F3E6FF; }
+.nav button[data-nav="فروشگاه"] { --nav-a: #7FEBC0; --nav-b: #0F4A38; --nav-accent: #58E3AE; --nav-glow: rgba(70, 226, 170, .40); --nav-ink: #E2FFF3; }
+.nav button[data-nav="اتحاد"] { --nav-a: #8FC6FF; --nav-b: #123A66; --nav-accent: #6FB4FF; --nav-glow: rgba(90, 170, 255, .44); --nav-ink: #E4F2FF; }
+.nav button.active {
+  background:
+    radial-gradient(120% 130% at 50% 118%, var(--nav-glow), transparent 68%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .07) 0 5px, rgba(255, 255, 255, 0) 5px 11px),
+    linear-gradient(180deg, var(--nav-a) -55%, var(--nav-b) 64%);
+  color: var(--nav-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .30),
+    inset 0 -2px 8px rgba(0, 0, 0, .45),
+    0 0 16px var(--nav-glow),
+    0 0 26px var(--nav-glow);
+  animation: navMagicPulse 3.8s ease-in-out infinite alternate;
+}
+.nav button.active::before {
+  background: linear-gradient(90deg, transparent, var(--nav-accent), transparent);
+  box-shadow: 0 0 9px var(--nav-accent);
+}
+.nav button.active::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, .30) 47%, transparent 60%);
+  background-size: 240% 100%;
+  mix-blend-mode: screen;
+  animation: navMagicShine 4.6s linear infinite;
+}
+.nav button.active .nicon { filter: drop-shadow(0 0 8px var(--nav-accent)) drop-shadow(0 0 16px var(--nav-glow)); }
+@keyframes navMagicPulse { from { filter: brightness(1) saturate(1); } to { filter: brightness(1.12) saturate(1.12); } }
+@keyframes navMagicShine { from { background-position: -110% 0; } to { background-position: 210% 0; } }
+/* درخواست نبردِ در جریان، همچنان قرمز و متمایز می‌ماند */
+.nav button.battle-active { --nav-accent: #FF6B6B; --nav-glow: rgba(255, 82, 82, .55); }
+@media (prefers-reduced-motion: reduce) {
+  .nav button.active, .nav button.active::after { animation: none; }
+}
+
+/* ============================================================
+   ۳۱) تنظیمات: دو نمونه‌استایل کوچک برای انتخاب با کلیک
+   ============================================================ */
+.style-swatch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 10px; }
+.style-swatch {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 8px 8px 9px; border-radius: 14px; cursor: pointer;
+  font-family: var(--font-persian); font-size: 12.5px; color: var(--text);
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--gold-line-soft);
+  transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+.style-swatch:active { transform: scale(.98); }
+.style-swatch .sw-name { line-height: 1.2; }
+.style-swatch.active {
+  border-color: var(--gold-light);
+  background: rgba(214, 174, 87, .10);
+  box-shadow: 0 0 0 1px var(--gold-light), 0 0 16px rgba(214, 174, 87, .30);
+}
+.style-swatch-preview {
+  position: relative; display: block; width: 100%; height: 56px;
+  border-radius: 9px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+.style-swatch-preview i { position: absolute; display: block; border-radius: 3px; }
+.swatch-dark { background: linear-gradient(160deg, #16293B, #050C14 88%); }
+.swatch-dark .sw-bar { top: 7px; left: 6px; right: 6px; height: 8px; background: linear-gradient(180deg, #24415A, #122434); }
+.swatch-dark .sw-card { bottom: 8px; height: 22px; width: 38%; background: linear-gradient(180deg, rgba(214,174,87,.32), rgba(214,174,87,.07)); border: 1px solid rgba(214,174,87,.38); }
+.swatch-dark .sw-dot { top: 20px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #F5C66B; box-shadow: 0 0 7px #F5C66B; }
+.swatch-light { background: linear-gradient(160deg, #FFFFFF, #E9F1FA 88%); }
+.swatch-light .sw-bar { top: 7px; left: 6px; right: 6px; height: 8px; background: linear-gradient(180deg, #FFFFFF, #DCE8F4); border: 1px solid #C9DBEA; }
+.swatch-light .sw-card { bottom: 8px; height: 22px; width: 38%; background: #FFFFFF; border: 1px solid #C9DBEA; box-shadow: 0 1px 3px rgba(30, 60, 90, .12); }
+.swatch-light .sw-dot { top: 20px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #1E6FB0; box-shadow: 0 0 7px rgba(30, 111, 176, .7); }
+.sw-card-a { inset-inline-start: 6px; }
+.sw-card-b { inset-inline-end: 6px; }
+.style-swatch.active .style-swatch-preview::after {
+  content: '✓'; position: absolute; inset-inline-end: 5px; bottom: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: bold; color: #2A1B05;
+  background: linear-gradient(180deg, #FFE7A8, #D6AE57);
+  box-shadow: 0 0 8px rgba(245, 198, 107, .7);
+}
+body.style-light .style-swatch { background: #F5F9FD; border-color: #D8E5F1; }
+body.style-light .style-swatch.active { background: #FFFFFF; border-color: #A9701A; box-shadow: 0 0 0 1px #A9701A, 0 0 14px rgba(169, 112, 26, .22); }
+
+/* ============================================================
+   ۳۲) ارقام منابع معدن و مزرعه — کمی بزرگ‌تر و خواناتر
+   ============================================================ */
+.farm-stats span[id="farm-az"], .farm-stats span[id="farm-wd"],
+.farm-stats span[id="mine-st"], .farm-stats span[id="mine-co"], .farm-stats span[id="mine-di"],
+#lumber-prod-ui .farm-stats span[id="lp-wood"] {
+  font-size: 16px; font-weight: 700; letter-spacing: .3px;
+  text-shadow: 0 0 8px rgba(245, 198, 107, .30);
+}
+body.style-light .farm-stats {
+  background: #F5F9FD !important; border-color: #D8E5F1 !important;
+  box-shadow: inset 0 1px 3px rgba(30, 60, 90, .08);
+}
+body.style-light .farm-stats span { color: #123A5A !important; text-shadow: none; }
+
+/* ============================================================
+   ۳۳) استایل سفید: صفحهٔ کاملاً سفید با لهجهٔ حماسی آبی سلطنتی
+   (جایگزینی کامل قهوه‌ای/کرم قبلی — لایهٔ آخر برنده است)
+   ============================================================ */
+body.style-light {
+  color-scheme: light;
+  --bg-0: #FFFFFF;
+  --bg-1: #FBFDFF;
+  --bg-2: #EFF5FB;
+  --panel-0: #FFFFFF;
+  --panel-1: #FFFFFF;
+  --text: #0F2131;
+  --muted: #45596B;
+  --line: rgba(30, 70, 110, .22);
+  --gold: #A9701A;
+  --gold-light: #8A5A11;
+  --gold-deep: #6B4712;
+  --gold-line: rgba(30, 70, 110, .26);
+  --gold-line-soft: rgba(30, 70, 110, .15);
+  --shadow-panel: 0 8px 20px rgba(30, 60, 90, .10), inset 0 1px 0 rgba(255, 255, 255, .9);
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(70, 140, 210, .10), transparent 62%),
+    linear-gradient(180deg, #FFFFFF 0%, #FBFDFF 42%, #EAF1F9 100%);
+  color: var(--text);
+}
+body.style-light .brand { background: linear-gradient(180deg, #FFFFFF, rgba(255, 255, 255, 0)); }
+body.style-light .brand .fa { color: #1E5C8C; }
+body.style-light .player-header { background: linear-gradient(180deg, #FFFFFF, #F2F7FC); }
+body.style-light .resource-bar { background: linear-gradient(180deg, #FFFFFF, #F0F5FB); }
+body.style-light .res-item { background: #FFFFFF; }
+body.style-light .xp-bar-container { background: #E4ECF5; }
+body.style-light .nav { background: linear-gradient(180deg, #FFFFFF, #EFF5FB); }
+body.style-light .nav button { color: #5A6772; }
+body.style-light .nav button.active { color: var(--nav-ink); }
+body.style-light .full-modal { background: #FFFFFF !important; }
+body.style-light .modal-header, body.style-light .modal-footer { background: #FFFFFF; }
+body.style-light .settings-card, body.style-light .mission-card, body.style-light .craft-item,
+body.style-light .unit-card, body.style-light .shop-card, body.style-light .crate-card,
+body.style-light .profile-card, body.style-light .msg-card, body.style-light .speedup-card,
+body.style-light .mission-tier { background: #FFFFFF; }
+body.style-light .upgrade-section, body.style-light .farm-ui, body.style-light .recruit-section,
+body.style-light .smith-ui, body.style-light .lumber-ui, body.style-light .royal-econ-panel,
+body.style-light .royal-econ-res { background: #FFFFFF; }
+body.style-light .settings-toggle, body.style-light .mission-cat-tab,
+body.style-light .qty-details, body.style-light .inv-item, body.style-light .offer-task { background: #F3F7FC; }
+body.style-light .mission-cat-tabs { background: #FFFFFF; }
+body.style-light .btn-close-full { background: linear-gradient(180deg, #FFFFFF, #EFF5FB); }
+body.style-light .mission-icon { background: radial-gradient(circle at 50% 30%, rgba(70, 140, 210, .18), #FFFFFF 70%); }
+body.style-light .mission-note, body.style-light .qty-box, body.style-light .offer-box,
+body.style-light .inv-box, body.style-light #toast { background: #FFFFFF; }
+/* عنوان‌ها با لهجهٔ حماسی آبی سلطنتی (نه قهوه‌ای) */
+body.style-light .modal-title, body.style-light .settings-title,
+body.style-light .mission-tier-head, body.style-light .royal-econ-title,
+body.style-light .royal-econ-section-title, body.style-light .royal-econ-panel-title,
+body.style-light .msg-card.unread .msg-title { color: #14456E; }
+body.style-light .mission-cat-tab.active {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #2C6EA8, #14456E);
+  border-color: #2C6EA8;
+  box-shadow: 0 0 12px rgba(44, 110, 168, .35);
+}
+body.style-light .royal-econ-bar, body.style-light .qty-btn { background: #E9F0F8; }
+/* ============================================================
+   ۳۱) چرخهٔ نور خورشید و موج‌های نقشه — هر ۵ دقیقه جابه‌جا می‌شوند
+   ------------------------------------------------------------
+   • جای تابش نور خورشید (map-light) و پرتوی نور
+   • هاله‌های کوچک گرم (fx-glow) و دود دودکش‌ها (fx-smoke)
+   • موج جادویی نقشه (map-magic-wind)
+   ۲۵ دقیقه = ۵ حالت × ۵ دقیقه؛ هر حالت ۴ دقیقه ثابت می‌ماند و
+   در ۱ دقیقهٔ بعد آرام به حالت تازه می‌لغزد. فقط ظاهر است و هیچ
+   ارتباطی با منطق یا مقدارهای بازی ندارد.
+   ============================================================ */
+@property --sun1-x  { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --sun1-y  { syntax: '<percentage>'; inherits: true; initial-value: 32%; }
+@property --sun2-x  { syntax: '<percentage>'; inherits: true; initial-value: 74%; }
+@property --sun2-y  { syntax: '<percentage>'; inherits: true; initial-value: 64%; }
+@property --sun-tilt { syntax: '<angle>'; inherits: true; initial-value: 14deg; }
+@property --glow1-x { syntax: '<percentage>'; inherits: true; initial-value: 34%; }
+@property --glow1-y { syntax: '<percentage>'; inherits: true; initial-value: 26%; }
+@property --glow2-x { syntax: '<percentage>'; inherits: true; initial-value: 62%; }
+@property --glow2-y { syntax: '<percentage>'; inherits: true; initial-value: 46%; }
+@property --smoke1-x { syntax: '<percentage>'; inherits: true; initial-value: 47%; }
+@property --smoke1-y { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
+@property --smoke2-x { syntax: '<percentage>'; inherits: true; initial-value: 20%; }
+@property --smoke2-y { syntax: '<percentage>'; inherits: true; initial-value: 55%; }
+@property --wind-x   { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@property --wind-y   { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+
+#gameMap { animation: sunCycle 25min ease-in-out infinite; }
+
+/* جای هاله‌ها و دود از متغیرها می‌آید (مقدار پیش‌فرض = همان جای فعلی) */
+.fx-glow-1 { left: var(--glow1-x, 34%); top: var(--glow1-y, 26%); }
+.fx-glow-2 { left: var(--glow2-x, 62%); top: var(--glow2-y, 46%); }
+.fx-smoke-1 { left: var(--smoke1-x, 47%); top: var(--smoke1-y, 30%); }
+.fx-smoke-2 { left: var(--smoke2-x, 20%); top: var(--smoke2-y, 55%); }
+.fx-glow, .fx-smoke { transition: left 1.6s ease-in-out, top 1.6s ease-in-out; }
+
+/* موج جادویی نقشه هم با چرخه، مکانش عوض می‌شود */
+.map-magic-wind { transform: translate(var(--wind-x, 0%), var(--wind-y, 0%)); }
+
+@keyframes sunCycle {
+  /* 🌅 حالت ۰ — طلوع: نور از بالا-چپ */
+  0%, 16% {
+    --sun1-x: 28%; --sun1-y: 14%; --sun2-x: 56%; --sun2-y: 42%; --sun-tilt: 8deg;
+    --glow1-x: 28%; --glow1-y: 20%; --glow2-x: 56%; --glow2-y: 40%;
+    --smoke1-x: 43%; --smoke1-y: 24%; --smoke2-x: 15%; --smoke2-y: 50%;
+    --wind-x: -3%; --wind-y: 2%;
+  }
+  /* 🌤 حالت ۱ */
+  20%, 36% {
+    --sun1-x: 39%; --sun1-y: 22%; --sun2-x: 62%; --sun2-y: 49%; --sun-tilt: 12deg;
+    --glow1-x: 33%; --glow1-y: 26%; --glow2-x: 60%; --glow2-y: 45%;
+    --smoke1-x: 46%; --smoke1-y: 28%; --smoke2-x: 18%; --smoke2-y: 53%;
+    --wind-x: -1%; --wind-y: 1%;
+  }
+  /* ☀️ حالت ۲ — ظهر: نور وسط نقشه */
+  40%, 56% {
+    --sun1-x: 50%; --sun1-y: 30%; --sun2-x: 68%; --sun2-y: 55%; --sun-tilt: 16deg;
+    --glow1-x: 38%; --glow1-y: 32%; --glow2-x: 64%; --glow2-y: 50%;
+    --smoke1-x: 49%; --smoke1-y: 32%; --smoke2-x: 22%; --smoke2-y: 57%;
+    --wind-x: 0%; --wind-y: 0%;
+  }
+  /* 🌤 حالت ۳ */
+  60%, 76% {
+    --sun1-x: 62%; --sun1-y: 40%; --sun2-x: 73%; --sun2-y: 61%; --sun-tilt: 21deg;
+    --glow1-x: 44%; --glow1-y: 39%; --glow2-x: 68%; --glow2-y: 56%;
+    --smoke1-x: 53%; --smoke1-y: 37%; --smoke2-x: 26%; --smoke2-y: 62%;
+    --wind-x: 2%; --wind-y: -1%;
+  }
+  /* 🌇 حالت ۴ — غروب: نور از پایین-راست و پرتوی خوابیده */
+  80%, 96% {
+    --sun1-x: 74%; --sun1-y: 52%; --sun2-x: 78%; --sun2-y: 70%; --sun-tilt: 26deg;
+    --glow1-x: 50%; --glow1-y: 47%; --glow2-x: 72%; --glow2-y: 63%;
+    --smoke1-x: 57%; --smoke1-y: 43%; --smoke2-x: 31%; --smoke2-y: 68%;
+    --wind-x: 3%; --wind-y: -2%;
+  }
+  /* بازگشت آرام به طلوع */
+  100% {
+    --sun1-x: 28%; --sun1-y: 14%; --sun2-x: 56%; --sun2-y: 42%; --sun-tilt: 8deg;
+    --glow1-x: 28%; --glow1-y: 20%; --glow2-x: 56%; --glow2-y: 40%;
+    --smoke1-x: 43%; --smoke1-y: 24%; --smoke2-x: 15%; --smoke2-y: 50%;
+    --wind-x: -3%; --wind-y: 2%;
+  }
+}
+
+/* ============================================================
+   ۳۴) استایل سفید واقعی — نقشه و صحنه هم روشن می‌شوند
+   (آخرین بخش فایل؛ بر قواعد شب/روز و لایه‌های تیره مقدم است)
+   ============================================================ */
+body.style-light #loadingScreen { background: transparent; }
+body.style-light .loading-portal { background: linear-gradient(180deg, #FFFFFF, #F2EEE4); border-color: var(--gold); box-shadow: 0 14px 40px rgba(40,70,100,.28), 0 0 26px rgba(217,160,58,.22); }
+body.style-light .loading-text { color: #14456E; text-shadow: 0 2px 10px rgba(255, 255, 255, .90); }
+body.style-light #speedupModal > div { background: #FFFFFF !important; color: var(--text); box-shadow: 0 10px 26px rgba(40, 70, 100, .18); }
+
+/* ============================================================
+   ۳۵) جشن دریافت جایزهٔ مأموریت — انفجار نور، باران سکه و الماس
+   ============================================================ */
+.mission-cine {
+  position: fixed; inset: 0; z-index: 96000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; direction: rtl; overflow: hidden;
+  background: radial-gradient(60% 50% at 50% 42%, rgba(28, 44, 30, .90), rgba(3, 8, 6, .96) 75%);
+  opacity: 0; pointer-events: none; transition: opacity .22s ease;
+  font-family: var(--font-persian);
+}
+.mission-cine.show { opacity: 1; pointer-events: auto; }
+.mission-cine .mc-flash {
+  position: absolute; left: 50%; top: 44%; width: 40vmax; height: 40vmax;
+  transform: translate(-50%, -50%) scale(.2); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(255, 232, 160, .65) 28%, rgba(255, 208, 96, .18) 55%, transparent 72%);
+  animation: mcFlash 1.1s ease-out forwards; pointer-events: none;
+}
+@keyframes mcFlash {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(.15); }
+  25%  { opacity: 1; transform: translate(-50%, -50%) scale(.55); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+.mission-cine .mc-rays {
+  position: absolute; left: 50%; top: 44%; width: 160vmax; height: 160vmax;
+  transform: translate(-50%, -50%); pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 226, 150, .20) 0deg 3deg, transparent 3deg 13deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .55) 32%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .55) 32%, transparent 62%);
+  animation: mcSpin 14s linear infinite;
+}
+@keyframes mcSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.mission-cine .mc-coins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mission-cine .mc-coin {
+  position: absolute; top: -12%; left: var(--x, 50%); line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(255, 214, 130, .85));
+  animation: mcFall var(--t, 1.6s) var(--d, 0s) ease-in forwards; opacity: 0;
+}
+@keyframes mcFall {
+  0%   { opacity: 0; transform: translate3d(0, -10%, 0) rotate(0deg) scale(.7); }
+  12%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(0, 115vh, 0) rotate(340deg) scale(1.05); }
+}
+.mission-cine .mc-card {
+  position: relative; z-index: 3; text-align: center;
+  width: min(94vw, 430px); max-height: calc(100dvh - 32px); overflow-y: auto;
+  padding: 18px 16px 16px;
+  border: 2px solid #FFE0A0; border-radius: 20px;
+  background: linear-gradient(180deg, #1E3A2C, #0B1A15 85%);
+  box-shadow: 0 0 0 1px rgba(255, 226, 160, .35), 0 24px 60px rgba(0, 0, 0, .70), 0 0 48px rgba(255, 214, 130, .35);
+  color: #F3F8F0; animation: mcPop .42s cubic-bezier(.2, 1.3, .4, 1) both;
+}
+@keyframes mcPop {
+  from { opacity: 0; transform: scale(.82) translateY(14px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.mission-cine .mc-badge { font-size: 44px; line-height: 1; animation: mcBadge 1.4s ease-in-out infinite alternate; }
+@keyframes mcBadge { from { transform: scale(1) rotate(-4deg); } to { transform: scale(1.12) rotate(4deg); } }
+.mission-cine .mc-title { margin: 4px 0 2px; font-size: 22px; color: #FFE7AE; text-shadow: 0 2px 8px rgba(0, 0, 0, .60); }
+.mission-cine .mc-sub { font-size: 12px; color: #BBD8C2; margin-bottom: 12px; }
+.mission-cine .mc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.mission-cine .mc-item {
+  display: flex; align-items: center; gap: 8px; text-align: right;
+  padding: 8px 10px; border-radius: 12px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 226, 160, .30);
+}
+.mission-cine .mc-item-icon { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+.mission-cine .mc-item-txt { display: flex; flex-direction: column; min-width: 0; }
+.mission-cine .mc-item-txt b { font-size: 15px; color: #FFE7AE; }
+.mission-cine .mc-item-txt span { font-size: 11px; color: #C6DCCB; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mission-cine .mc-ok {
+  width: 100%; padding: 13px 12px; border: none; border-radius: 12px;
+  font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer; color: #201505;
+  background: linear-gradient(180deg, #FFE7A6, #D9A73F);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .35), 0 10px 22px rgba(0, 0, 0, .45);
+  transition: transform .12s ease, filter .12s ease;
+}
+.mission-cine .mc-ok:active { transform: translateY(2px) scale(.99); filter: brightness(1.08); }
+/* استایل سفید: کارت جشن هم روشن می‌شود */
+body.style-light .mission-cine { background: radial-gradient(60% 50% at 50% 42%, rgba(255, 250, 235, .96), rgba(255, 255, 255, .99) 75%); }
+body.style-light .mission-cine .mc-card {
+  background: linear-gradient(180deg, #FFFFFF, #FFF7E2); color: #2B2415;
+  border-color: #E6C377;
+  box-shadow: 0 0 0 1px rgba(169, 112, 26, .25), 0 20px 50px rgba(60, 80, 100, .28);
+}
+body.style-light .mission-cine .mc-title { color: #8A5A11; text-shadow: none; }
+body.style-light .mission-cine .mc-sub { color: #5A6B78; }
+body.style-light .mission-cine .mc-item { background: #FFFBF1; border-color: rgba(169, 112, 26, .25); }
+body.style-light .mission-cine .mc-item-txt b { color: #8A5A11; }
+body.style-light .mission-cine .mc-item-txt span { color: #45596B; }
+@media (prefers-reduced-motion: reduce) {
+  .mission-cine .mc-flash, .mission-cine .mc-rays, .mission-cine .mc-coin, .mission-cine .mc-badge { animation: none; }
+  .mission-cine .mc-coin { display: none; }
+}
+
+/* ============================================================
+   ۳۷) ریزبهینه‌سازی موبایل — همان ظاهر، مصرف کمتر
+   ------------------------------------------------------------
+   فقط ترفندهای کم‌هزینه: توقف انیمیشن‌های پنهان، محدودکردن
+   محدودهٔ رندر و نرم‌ترکردن اسکرول. هیچ رنگ/چیدمان/افکتی
+   عوض نمی‌شود.
+   ============================================================ */
+
+/* ۱) وقتی تب/صفحه مخفی است، هر انیمیشن و ترنزیشنی بخوابد */
+body.page-hidden *,
+body.page-hidden *::before,
+body.page-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* ۲) روی موبایل، وقتی مودالی تمام صفحه را پوشانده،
+      انیمیشن‌های نقشه و پس‌زمینه که دیده نمی‌شوند متوقف شوند */
+@media (max-width: 820px) {
+  body:has(.full-modal.show) #gameMap,
+  body:has(.full-modal.show) .map-ambient .fx,
+  body:has(.full-modal.show) .map-light,
+  body:has(.full-modal.show) .map-light::after,
+  body:has(.full-modal.show) .map-magic-wind,
+  body:has(.full-modal.show) .building,
+  body:has(.full-modal.show) .notif-icon,
+  body:has(.full-modal.show) .notif-icon::after,
+  body:has(.full-modal.show) .xp-bar-fill,
+  body:has(.full-modal.show) .btn-plus,
+  body:has(.full-modal.show) #level-chest-btn,
+  body:has(.full-modal.show) .nav button {
+    animation-play-state: paused !important;
+  }
+}
+
+/* ۳) چرخهٔ ۲۵ دقیقه‌ای نور نقشه به‌جای محاسبهٔ هر فریم، پله‌ای
+      حساب شود؛ چون حرکتش بسیار کند است، ظاهر عوض نمی‌شود */
+#gameMap { animation-timing-function: steps(140, end); }
+
+/* ۴) لایه‌های تزئینی محدودهٔ رندر مستقل بگیرند تا تغییرشان
+      کل صفحه را دوباره رسم نکند */
+.map-ambient, .map-light, .fx-glow { contain: paint; }
+.map-magic-wind { will-change: transform; contain: layout paint; }
+
+/* دکمه‌های اصلی که فیلترشان نبض می‌زند، لایهٔ پایدار بگیرند */
+.btn-upgrade:not(:disabled), .btn-fight:not(:disabled), .mission-claim:not(:disabled) {
+  will-change: filter;
+}
+
+/* ۵) کارت‌های تکرارشونده، چیدمانشان به بیرون نشت نکند */
+.unit-card, .shop-card, .craft-item, .msg-card, .royal-econ-res {
+  contain: layout;
+}
+
+/* ۶) اسکرول پنل‌ها نرم و بدون کشیدگی صفحهٔ پشت باشد */
+.modal-body, .inv-box, .epic-report-box, .offer-box,
+.royal-econ-panel, #missions-list {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================
+   🔧 اصلاح نهایی — چرخهٔ نور نقشه + صفحهٔ لودینگ هماهنگ با ثابت
+   LOADING_DURATION_MS (config.js). این بلوک آخر فایل است، پس
+   بر قواعد قبلی مقدم است.
+   ============================================================ */
+
+/* ۱) چرخهٔ نور خورشید: ۲۵ دقیقه = ۱۵۰۰ ثانیه (پله‌ای، بدون پرش محسوس) */
+#gameMap {
+  animation-name: sunCycle;
+  animation-duration: 1500s;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(140, end);
+}
+
+/* ۲) لودینگ (v161): تنظیمات پورتال — متن و نوارِ داخل کارت پورتال */
+#loadingScreen .loading-text {
+  font-family: var(--font-persian);
+  font-size: clamp(16px, 5vw, 19px);
+  font-weight: 700;
+  color: #FFF4D2;
+  letter-spacing: .5px;
+  text-align: center;
+  padding: 0 6px;
+  margin-top: 11px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 16px rgba(255,226,150,.55);
+  animation: loadingTextGlow 2.6s ease-in-out infinite alternate;
+}
+#loadingScreen .loading-bar-container {
+  margin-top: 10px;
+  width: 84%;
+  height: 8px;
+  background: rgba(255,244,210,.16);
+  border: 1px solid rgba(255,244,210,.45);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.55), 0 0 12px rgba(255,226,150,.22);
+}
+#loadingScreen .loading-bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: right center;      /* ✅ جهت حرکت برعکس شد: راست ← چپ */
+  border-radius: 999px;
+  background: linear-gradient(270deg, #f5c66b, #fff2c8);
+  box-shadow: 0 0 10px rgba(255,244,210,.75);
+}
+@media (max-width: 380px) {
+  #loadingScreen .loading-text { font-size: 16px; }
+  #loadingScreen .loading-bar-container { height: 7px; }
+}
+
+/* ۳) استایل سفید: پورتال و متن و نوار آبی سلطنتی */
+body.style-light #loadingScreen .loading-portal { background: linear-gradient(180deg, #FFFFFF, #F2EEE4); border-color: #D9A03A; }
+body.style-light #loadingScreen .loading-text {
+  color: #14456E;
+  text-shadow: 0 2px 10px rgba(255,255,255,.90);
+}
+body.style-light #loadingScreen .loading-bar-container {
+  background: rgba(20,69,110,.12);
+  border-color: rgba(20,69,110,.45);
+  box-shadow: inset 0 1px 3px rgba(30,60,90,.18);
+}
+body.style-light #loadingScreen .loading-bar {
+  background: linear-gradient(270deg, #14456E, #2C6EA8);
+  box-shadow: 0 0 8px rgba(20,69,110,.45);
+}
+
+/* ============================================================
+   🎨 REDESIGN: Battle Page (Dark Fantasy) + Barracks (Royal Fantasy)
+   Appended per mission "ghotyu.txt". CSS-only, no logic changes.
+   ============================================================ */
+
+/* ---------- Dark Fantasy: VS / Battle screen ---------- */
+.vs-screen { background: radial-gradient(ellipse at 50% 20%, #0d1a28, #050a10 75%); }
+.vs-half.blue { background: radial-gradient(circle at 55% 30%, #123a52, #051520 78%); }
+.vs-half.red { background: radial-gradient(circle at 45% 30%, #5a1228, #1a0510 78%); }
+.vs-line { background: linear-gradient(180deg, #ffe7a8, #d4af37, #ffe7a8); box-shadow: 0 0 14px 3px rgba(212,175,55,.7), 0 0 40px 8px rgba(212,175,55,.25); }
+.vs-title { color: #e8d4a0; text-shadow: 0 4px 18px #000, 0 0 12px rgba(212,175,55,.4); letter-spacing: 1px; }
+.vs-portrait { border-width: 3px; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
+.vs-side.player .vs-portrait { border-color: #7fd4ff; box-shadow: 0 0 22px rgba(127,212,255,.45), 0 6px 18px rgba(0,0,0,.6); }
+.vs-side.enemy .vs-portrait { border-color: #ff8aa8; box-shadow: 0 0 22px rgba(255,138,168,.45), 0 6px 18px rgba(0,0,0,.6); }
+.vs-badge { background: linear-gradient(180deg, #d4af37, #a07a2a); color: #0a0a0a; border-color: #fff4dc; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.vs-name { color: #f0e6d0; text-shadow: 0 2px 10px #000; }
+.vs-side.player .vs-name { color: #bfe3ff; }
+.vs-side.enemy .vs-name { color: #ffc4d4; }
+.vs-chip { background: rgba(8,14,22,.75); border: 1px solid rgba(212,175,55,.35); color: #e8dcc4; backdrop-filter: blur(6px); }
+.vs-center { top: 14%; }
+.vs-text { color: #f5e9c8; -webkit-text-stroke: 2px #1a0f05; text-shadow: 0 0 18px rgba(212,175,55,.8), 0 0 36px rgba(212,175,55,.4), 0 4px 12px #000; }
+.vs-timer { background: rgba(8,14,22,.8); border: 1px solid rgba(212,175,55,.6); color: #f5e9c8; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+.vs-info { background: linear-gradient(180deg, rgba(8,14,22,.55), rgba(8,14,22,.75)); border-radius: 12px; margin: 0 12px 8px; padding: 10px 14px; border: 1px solid rgba(212,175,55,.25); backdrop-filter: blur(8px); }
+.vs-bar { background: #3a1020; border: 1px solid rgba(255,255,255,.18); }
+.vs-bar > div { background: linear-gradient(90deg, #4a90b8, #7fd4ff); box-shadow: 0 0 8px rgba(127,212,255,.5); }
+.vs-actions button { border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
+.btn-fight { background: linear-gradient(180deg, #c0392b, #8b1a1a); border: 1px solid #e07070; text-shadow: 0 1px 2px #000; }
+.btn-fight:disabled { background: #2a2a2a; border-color: #444; }
+.btn-retreat { background: linear-gradient(180deg, #2a2a2a, #151515); border: 1px solid #555; color: #c8c8c8; }
+#army-sel-power, #army-sel-count { text-shadow: 0 1px 4px #000; }
+#army-sel-winchance { color: #d4af37; }
+#army-sel-winchancetext { color: #c8bfa8; font-size: 12px; }
+
+/* Dark Fantasy card polish for army selection rows (inline-styled; override via parent) */
+.vs-info div[style*="display:flex; flex-direction:column"] > div {
+  background: linear-gradient(135deg, rgba(18,30,42,.6), rgba(8,14,22,.7));
+  border: 1px solid rgba(212,175,55,.22);
+  border-radius: 10px;
+  padding: 8px 10px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.vs-info div[style*="display:flex; flex-direction:column"] > div:hover {
+  border-color: rgba(212,175,55,.5);
+}
+
+/* ---------- Royal Fantasy: Barracks ---------- */
+.recruit-section { background: linear-gradient(180deg, rgba(14,26,38,.88), rgba(6,12,20,.92)); border: 1px solid rgba(212,175,55,.4); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06); }
+.recruit-section p { color: #e8d4a0; text-shadow: 0 1px 4px #000; }
+.unit-card { background: linear-gradient(135deg, rgba(20,36,52,.7), rgba(8,16,26,.85)); border: 1px solid rgba(212,175,55,.28); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.unit-card:hover { transform: translateX(-3px) scale(1.005); border-color: rgba(212,175,55,.6); box-shadow: 0 8px 22px rgba(212,175,55,.22); }
+.unit-card.level-locked { opacity: .55; filter: grayscale(.3); }
+.unit-card.training-current { border-color: #a855f7; box-shadow: 0 0 12px rgba(168,85,247,.35); }
+.unit-img { width: 64px; height: 64px; border-radius: 10px; border: 2px solid rgba(212,175,55,.45); background: radial-gradient(circle at 50% 40%, #1a2a3a, #0a1218); box-shadow: 0 4px 12px rgba(0,0,0,.5); object-fit: contain; }
+.unit-info { flex: 1; min-width: 0; }
+.unit-name { color: #f0e6d0; font-weight: bold; font-size: 14px; text-shadow: 0 1px 3px #000; }
+.unit-role { color: #b8a888; font-size: 11px; }
+.unit-stats { color: #d8d0be; font-size: 12px; margin-top: 2px; }
+.unit-stats b { color: #7fd4a0; text-shadow: 0 1px 3px #000; }
+.unit-cost { color: #c8bca0; font-size: 11px; margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.unit-cost img { width: 16px; height: 16px; }
+.btn-recruit { background: linear-gradient(180deg, #d4af37, #9a7a2a); color: #0a0a0a; font-weight: bold; border: 1px solid #f0d88a; box-shadow: 0 3px 10px rgba(212,175,55,.3); text-shadow: none; }
+.btn-recruit:hover:not(:disabled) { background: linear-gradient(180deg, #e8c85a, #b08a30); box-shadow: 0 5px 14px rgba(212,175,55,.45); }
+.btn-recruit:disabled { background: #2a2a2a; color: #777; border-color: #444; box-shadow: none; }
+.recruit-section > div:first-child { color: #d4af37; font-weight: bold; letter-spacing: .5px; }
+
+/* Mobile polish */
+@media (max-width: 430px) {
+  .vs-portrait-wrap { width: clamp(78px, 26vw, 120px); }
+  .vs-name { font-size: clamp(14px, 4vw, 18px); }
+  .vs-text { font-size: clamp(36px, 11vw, 60px); }
+  .vs-arena { padding: 6vh 6px 0; gap: 4px; }
+  .vs-info { margin: 0 8px 6px; padding: 8px 10px; }
+  .unit-img { width: 52px; height: 52px; }
+  .unit-name { font-size: 13px; }
+  .unit-stats, .unit-cost { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-side.player, .vs-side.enemy, .vs-center { animation: none !important; }
+  .vs-line { animation: none !important; }
+  .unit-card:hover { transform: none; }
+}
+
+/* ============================================================
+   End of redesign additions
+   ============================================================ */
+
+/* ---------- سربازخانه: کارت‌های جدید ---------- */
+.brk-cap { font-family: var(--font-persian); font-size: 12px; color: #b9c2d8; margin-bottom: 12px; }
+.brk-cap b { color: var(--gold); }
+.brk-list { display: flex; flex-direction: column; gap: 14px; }
+.brk-card { position: relative; display: flex; gap: 10px; padding: 12px; border-radius: 14px; border: 2px solid rgba(201,147,46,.75); background: linear-gradient(180deg, #1b2745, #101828); box-shadow: 0 4px 14px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.04); }
+.brk-card::before { content: ''; position: absolute; top: -7px; right: 50%; transform: translateX(50%) rotate(45deg); width: 11px; height: 11px; background: linear-gradient(135deg, #ffe9a8, #c9932e); border: 1px solid #8a5f1a; box-shadow: 0 0 6px rgba(245,198,107,.55); }
+.brk-info { flex: 1; min-width: 0; }
+.brk-name { font-family: var(--font-persian); font-size: 16.5px; font-weight: bold; color: #fff; }
+.brk-count { font-size: 13px; color: var(--gold); }
+.brk-desc { font-family: var(--font-persian); font-size: 12px; color: #b9c2d8; margin: 3px 0 6px; }
+.brk-line { display: flex; align-items: center; gap: 6px; font-family: var(--font-persian); font-size: 12.5px; color: #e8ecf4; margin-top: 4px; }
+.brk-line b.g { color: #7ee65a; font-size: 14px; }
+.brk-cost { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 9px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.08); }
+.brk-cost-item { display: flex; align-items: center; gap: 6px; font-family: var(--font-persian); font-size: 12.5px; color: #fff; }
+.brk-cost-item img { width: 22px; height: 22px; object-fit: contain; }
+.brk-cost-item.short span { color: #ff8a80; }
+.brk-cost-item.short { filter: grayscale(.45); }
+.brk-left { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 118px; flex-shrink: 0; }
+.brk-img { width: 108px; height: 108px; border-radius: 12px; object-fit: cover; border: 3px solid #c9932e; background: #0a1014; box-shadow: 0 4px 10px rgba(0,0,0,.5); }
+.brk-train { width: 100%; padding: 9px 6px; border-radius: 10px; border: 2px solid #8a5f1a; background: linear-gradient(180deg, #f9e08a, #d4a53c 55%, #b8862a); color: #3a2508; font-family: var(--font-persian); font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.5); }
+.brk-train:active { transform: translateY(1px); }
+.brk-train:disabled { filter: grayscale(.7) brightness(.8); cursor: not-allowed; box-shadow: none; }
+.brk-state { width: 100%; padding: 6px 4px; border-radius: 10px; border: 1px solid #6a6f7e; background: rgba(58,62,78,.55); color: #d5d9e4; font-family: var(--font-persian); font-size: 11px; font-weight: bold; text-align: center; line-height: 1.5; }
+.brk-pages { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+.brk-page-btn { padding: 8px 18px; border-radius: 10px; border: 1px solid #c9932e; background: rgba(13,21,38,.9); color: var(--gold); font-family: var(--font-persian); font-weight: bold; font-size: 12px; cursor: pointer; }
+.brk-page-btn:active { transform: translateY(1px); }
+.brk-page-btn:disabled { opacity: .4; cursor: not-allowed; }
+.brk-page-num { font-family: var(--font-persian); font-size: 12px; color: #b9c2d8; }
+
+/* حالت موبایل باریک: ستون چپ سربازخانه جمع‌تر می‌شود */
+@media (max-width: 380px) {
+  .brk-left { width: 96px; }
+  .brk-img { width: 88px; height: 88px; }
+  .vs2-uctl { gap: 4px; }
+  .vs2-plus, .vs2-minus { width: 30px; height: 30px; }
+  .vs2-num { width: 38px; height: 30px; }
+  .vs2-max { height: 30px; padding: 0 8px; }
+}
+
+/* ============================================================
+   🆕 v160 — 🎁 صندوق‌ها: دکمهٔ «جوایز» + مودال جوایز و شانس‌ها
+   ============================================================ */
+.crate-actions { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; min-width: 92px; }
+.btn-crate-rewards {
+  background: linear-gradient(180deg, #f5c66b, #c8963a);
+  color: #2b1a00; border: 1px solid #ffe9b0; border-radius: 10px;
+  padding: 8px 10px; font-family: var(--font-persian); font-size: 12.5px;
+  font-weight: bold; cursor: pointer; white-space: nowrap;
+}
+.btn-crate-rewards:active { transform: scale(.96); }
+
+.crt-ov {
+  position: fixed; inset: 0; z-index: 9500; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0, 0, 0, .78); backdrop-filter: blur(5px);
+  direction: rtl; animation: crtFade .25s ease-out;
+}
+@keyframes crtFade { from { opacity: 0 } to { opacity: 1 } }
+.crt-box {
+  width: min(94vw, 400px); max-height: 86vh; overflow-y: auto; border-radius: 18px;
+  background: linear-gradient(180deg, #1b2f38, #0f1b21); border: 1.5px solid #f5c66b;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .6); color: #fff4dc;
+  font-family: var(--font-persian); padding: 14px;
+  animation: crtPop .3s cubic-bezier(.2, 1.4, .4, 1);
+}
+@keyframes crtPop { from { transform: scale(.85); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+.crt-head { display: flex; align-items: center; gap: 10px; border-bottom: 1px dashed rgba(245,198,107,.35); padding-bottom: 10px; margin-bottom: 10px; }
+.crt-img { width: 52px; height: 52px; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+.crt-head-txt { flex: 1; min-width: 0; }
+.crt-title { font-size: clamp(14px, 4.4vw, 16px); color: #f5c66b; font-weight: bold; }
+.crt-sub { font-size: clamp(10px, 3.1vw, 11px); color: #c9c1ab; line-height: 1.6; margin-top: 2px; }
+.crt-x { background: rgba(255,255,255,.1); border: 0; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 14px; cursor: pointer; flex: 0 0 auto; }
+.crt-list { display: flex; flex-direction: column; gap: 8px; }
+.crt-row { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,.35); border: 1px solid rgba(245,198,107,.18); border-radius: 12px; padding: 8px 10px; }
+.crt-item { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; font-size: clamp(11.5px, 3.5vw, 13px); }
+.crt-item img { width: clamp(20px, 6.2vw, 24px); height: clamp(20px, 6.2vw, 24px); object-fit: contain; }
+.crt-qty { color: #ffd166; font-weight: bold; white-space: nowrap; }
+.crt-name { color: #e8dcc0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crt-rare { font-size: 10px; color: #0b1418; background: #ff9f43; border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
+.crt-meter { flex: 0 0 26%; min-width: 64px; }
+.crt-bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
+.crt-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #f5c66b, #ffd166); }
+.crt-chance { flex: 0 0 auto; font-size: clamp(12px, 3.7vw, 13px); font-weight: bold; color: #ffd166; min-width: 42px; text-align: left; }
+.crt-note { margin-top: 10px; font-size: clamp(10px, 3.1vw, 11.5px); color: #c9c1ab; text-align: center; line-height: 1.7; }
+.crt-open { width: 100%; margin-top: 10px; }
+
+/* ☀️ تم سفید برای مودال جوایز */
+body.style-light .btn-crate-rewards { background: linear-gradient(180deg, #F0C05A, #D9A03A); color: #2B1A00; }
+body.style-light .crt-box { background: linear-gradient(180deg, #FFFFFF, #F5F1E8); border-color: #D9A03A; color: #1B2A36; }
+body.style-light .crt-head { border-bottom-color: rgba(140, 100, 40, .35); }
+body.style-light .crt-title { color: #8A5F1C; }
+body.style-light .crt-sub { color: #4A5B68; }
+body.style-light .crt-x { background: rgba(0,0,0,.06); color: #1B2A36; }
+body.style-light .crt-row { background: rgba(140,100,40,.06); border-color: rgba(140,100,40,.2); }
+body.style-light .crt-qty { color: #8A5F1C; }
+body.style-light .crt-name { color: #1B2A36; }
+body.style-light .crt-bar { background: rgba(140,100,40,.15); }
+body.style-light .crt-chance { color: #8A5F1C; }
+body.style-light .crt-note { color: #4A5B68; }
+
+/* ============================================================
+   🆕 v160 — ☀️ تکمیل تم سفید (پنل‌های داخلی که تا حالا تیره می‌ماندند)
+   ============================================================ */
+
+/* صفحهٔ نتیجهٔ نبرد */
+body.style-light .result-screen.victory { background: radial-gradient(circle at 50% 20%, #eaf7ea, #f7f4ec 80%); }
+body.style-light .result-screen.defeat { background: radial-gradient(circle at 50% 20%, #fbe9e7, #f7f4ec 80%); }
+body.style-light .result-sub { color: #4A5B68; }
+body.style-light .result-actions { background: linear-gradient(180deg, transparent, rgba(90,70,35,.16) 40%); }
+
+/* مودال تسریع (index.html — پس‌زمینهٔ اینلاین تیره) */
+body.style-light #speedupModal > div[style*="#1a252b"] {
+  background: linear-gradient(180deg, #FFFFFF, #F5F1E8) !important;
+  box-shadow: 0 10px 30px rgba(90, 70, 35, .25);
+}
+
+/* جعبهٔ «به‌زودی» و مشابه‌های اینلاین تیره در ui.js */
+body.style-light [style*="rgba(10,16,20,0.85)"] {
+  background: rgba(255, 255, 255, .95) !important;
+  color: #8A5F1C !important;
+  border-color: var(--gold-line) !important;
+  box-shadow: 0 10px 30px rgba(90, 70, 35, .18) !important;
+}
+
+/* آیکون‌های کارت ساخت (آهنگری/چوب‌بری) — قاب تیرهٔ اینلاین */
+body.style-light span[style*="#1a252b"] { background: #F5F1E8 !important; }
+
+/* دکمه‌های ثانویهٔ اینلاین تیره (⚡ حداکثر و تب‌های پیغام‌ها) */
+body.style-light .btn-craft[style*="#26363a"] { background: #F0EBE0 !important; color: #8A5F1C !important; border: 1px solid rgba(140,100,40,.35); }
+body.style-light button[style*="#1a252b"] { background: #F0EBE0 !important; color: #4A5B68 !important; border-color: rgba(140,100,40,.35) !important; }
+
+/* مودال پیغام‌های سلطنتی (کادر تیرهٔ اینلاین در buildings.js) */
+body.style-light div[style*="linear-gradient(180deg,#1a252b,#0a1014)"] {
+  background: linear-gradient(180deg, #FFFFFF, #F5F1E8) !important;
+  box-shadow: 0 10px 40px rgba(90, 70, 35, .3) !important;
+}
+body.style-light div[style*="linear-gradient(180deg,#1a252b,#0a1014)"] * { color: #1B2A36; }
+body.style-light div[style*="linear-gradient(180deg,#1a252b,#0a1014)"] .msg-text { color: #3D4D59; }
+body.style-light div[style*="linear-gradient(180deg,#1a252b,#0a1014)"] hr,
+body.style-light div[style*="border-bottom:1px solid rgba(245,198,107,0.3)"] { border-color: rgba(140,100,40,.3) !important; }
+
+/* متن‌های سفیدِ اینلاین که در تم سفید نامرئی می‌شوند */
+body.style-light .farm-stats span[style*="#fff"],
+body.style-light .farm-stats span[style*="color:#fff"] { color: #1B2A36 !important; }
+body.style-light .farm-stats[style*="rgba(0,0,0,0.4)"] {
+  background: rgba(140, 100, 40, .07) !important;
+  border-color: rgba(140, 100, 40, .25) !important;
+}
+
+/* نوارهای پیشرفت داخل پنل‌های سفید */
+body.style-light .progress-container { background: rgba(140, 100, 40, .15); }
+body.style-light .progress-text { color: #4A5B68; }
+
+/* صندوق لول‌آپ و کارت‌های فروشگاه در تم سفید */
+body.style-light .level-chest-row, body.style-light .chest-reward-box { background: #FFFFFF !important; color: #1B2A36; }
+
+/* ============================================================
+   🆕 v160 — 📱 ریسپانسیو گوشی‌های کوچک (تا ۳۴۰px)
+   متن‌ها و دکمه‌ها هم‌نسبت با صفحه کوچک می‌شوند
+   ============================================================ */
+@media (max-width: 400px) {
+  .btn-close-full { font-size: 13px; padding: 12px 10px; }
+  .btn-rematch, .btn-result-close { padding: 12px 8px !important; font-size: 13px !important; }
+  .result-banner { font-size: clamp(30px, 9vw, 46px); }
+  /* نوار منابع در گوشی‌های کوچک: مرتب دو ردیفه می‌شود (نه اسکرول بی‌انتها) */
+  .resource-bar { flex-wrap: wrap; justify-content: center; overflow-x: visible; row-gap: 4px; }
+  .res-item span { display: inline-block; max-width: 86px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+  .mission-note { font-size: 11px; line-height: 1.7; }
+  .crate-card { gap: 8px; padding: 10px 8px; }
+  .crate-icon { width: 48px; height: 48px; }
+  .crate-name { font-size: 13px; }
+  .crate-meta { font-size: 9px; }
+  .crate-actions { min-width: 82px; }
+  .btn-crate-rewards { font-size: 11px; padding: 7px 6px; }
+  .crate-card .btn-buy { font-size: 11.5px; padding: 9px 6px; }
+  .crt-row { padding: 7px 8px; }
+  .crt-item { font-size: 11.5px; }
+  .crt-chance { min-width: 38px; }
+  .crt-meter { flex-basis: 22%; min-width: 54px; }
+}
+
+@media (max-width: 340px) {
+  .res-item span { max-width: 60px; }
+  .nav button { font-size: 8.5px; }
+  .crt-meter { display: none; }
+  .crt-chance { margin-right: auto; }
+}
+
+/* v160a — تکمیل تم سفید: قاب دکمه‌های سه‌گانهٔ قلعه (پس‌زمینهٔ اینلاین تیره) */
+body.style-light #castle-dynamic-content .farm-ui[style*="rgba(0,0,0"],
+body.style-light .farm-ui[style*="background:rgba(0,0,0,0.6)"] {
+  background: rgba(255, 255, 255, .75) !important;
+  border-color: rgba(140, 100, 40, .3) !important;
+}
+
+/* ============================================================
+   ⚡ حالت سبک برای موبایل‌های ضعیف — v161
+   کلاس html.lite با تشخیص خودکار دستگاه (پردازنده/رم کم یا اندروید قدیمی)
+   یا با کلید تنظیمات «عملکرد» فعال می‌شود. جلوه‌های سنگین خاموش می‌شوند:
+   • انیمیشن‌های بی‌پایان نقشه (دود، کرم شب‌تاب، هاله‌ها، باد جادویی)
+   • بلور شیشه‌ای (backdrop-filter) روی همهٔ سطوح
+   • سایه‌های چندلایهٔ دکمه‌ها و ساختمان‌ها
+   تا بازی روی گوشی‌های ضعیف روان بماند و هنگ نکند.
+   ============================================================ */
+html.lite .map-ambient,
+html.lite .map-magic-wind { display: none !important; }
+html.lite .map-light { animation: none !important; }
+html.lite .building { filter: none !important; }
+html.lite .modal-header,
+html.lite .modal-footer,
+html.lite .upgrade-section,
+html.lite .farm-ui,
+html.lite .recruit-section,
+html.lite .smith-ui,
+html.lite .lumber-ui,
+html.lite .full-modal,
+html.lite #speedupModal,
+html.lite .chest-anim-overlay,
+html.lite .cr-overlay,
+html.lite .epic-report-overlay,
+html.lite #quantityModal,
+html.lite #inventoryModal {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.lite .btn-action,
+html.lite .btn-craft,
+html.lite .btn-recruit,
+html.lite .btn-close-full,
+html.lite .btn-upgrade,
+html.lite .btn-speedup,
+html.lite .btn-fight,
+html.lite .btn-rematch,
+html.lite .btn-buy {
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .35) !important;
+}
+html.lite .btn-action::before,
+html.lite .btn-upgrade::before,
+html.lite .btn-buy::before,
+html.lite .btn-recruit::before,
+html.lite .btn-craft::before { display: none !important; }
+html.lite .loading-text,
+html.lite .splash-loading-text,
+html.lite .notif-icon { animation: none !important; }
+html.lite .nav button.battle-active { animation: none !important; }
+html.lite .confetti { display: none !important; }
+html.lite .flash-effect,
+html.lite .coin-burst-layer,
+html.lite .mission-cine .mc-flash,
+html.lite .d1k-rays,
+html.lite .fbr-rays { display: none !important; }
+
+/* ============================================================
+   🌞 v162 — نورپردازی بیشتر + لودینگ تمام‌صفحه + هدر جدیدِ کاربر
+   (فقط ظاهر؛ هیچ منطق بازی تغییر نمی‌کند)
+   ============================================================ */
+
+/* ---------- ۱) روشن‌تر شدن کل بازی (بازی «خیلی تاریک» نباشد) ---------- */
+:root {
+  --bg-0: #142639;
+  --bg-1: #1B3348;
+  --bg-2: #24425C;
+  --panel-0: rgba(30, 54, 80, .92);
+  --panel-1: rgba(16, 30, 46, .93);
+  --glass-bg: rgba(16, 26, 34, 0.72);
+}
+html { background: #142639; }
+body {
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(54, 192, 199, .14), transparent 60%),
+    radial-gradient(90% 60% at 50% 110%, rgba(214, 174, 87, .15), transparent 65%),
+    linear-gradient(180deg, #203650 0%, #172C3E 45%, #12212E 100%);
+}
+
+/* نقشه: روشن‌تر — تصویر نقشه بدرخشد و سایهٔ لبهٔ تیره ملایم شود */
+.map::before {
+  filter: brightness(1.22) saturate(1.10);
+  box-shadow: inset 0 0 24px rgba(10, 26, 20, .35), 0 10px 25px rgba(0,0,0,.45), 0 0 0 1px #e5c98822;
+}
+.map::after {
+  background: radial-gradient(ellipse at 50% 45%, transparent 62%, rgba(0,0,0,.20));
+}
+
+/* نورپردازی نقشه: خورشید و ماه قوی‌تر و روشن‌تر (v162 — درخواست «نورپردازی خیلی بیشتر») */
+.map-light {
+  background:
+    radial-gradient(52% 42% at var(--sun1-x, 50%) var(--sun1-y, 32%), rgba(255,226,154,.38), transparent 74%),
+    radial-gradient(44% 36% at var(--sun2-x, 76%) var(--sun2-y, 66%), rgba(96,196,255,.24), transparent 76%),
+    radial-gradient(60% 48% at 50% 55%, rgba(255,240,200,.10), transparent 78%);
+  box-shadow: inset 0 0 44px rgba(255,214,140,.34), inset 0 0 0 1px rgba(255,226,154,.16);
+  opacity: 1;
+}
+.map-light::after {
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.30) 45%, rgba(255,255,255,.10) 55%, transparent);
+}
+/* تپشِ نور جدید: بین ۰٫۹۲ و ۱ (قبلاً بین ۰٫۷۲ و ۱ بود — نور نقشه حالا همیشه پرانرژی است) */
+@keyframes mapLightPulse { from { opacity: .92; } to { opacity: 1; } }
+
+/* ساختمان‌ها کمی روشن‌تر و شفاف‌تر */
+.building { filter: brightness(1.09) saturate(1.05) drop-shadow(0 5px 9px rgba(0,0,0,.55)); }
+
+/* هدر مودال‌ها: شیشهٔ روشن‌تر */
+.modal-header { background: rgba(18, 30, 40, .68); }
+.modal-footer { background: rgba(18, 30, 40, .68); }
+.full-modal { background-color: rgba(13, 22, 29, .55); }
+
+/* پنل‌های داخل مودال‌ها روشن‌تر */
+.farm-ui, .upgrade-section, .recruit-section, .smith-ui, .lumber-ui {
+  background: linear-gradient(180deg, rgba(30, 48, 58, .82), rgba(16, 27, 34, .86));
+}
+
+/* ---------- ۲) لودینگ «تمام‌صفحه» (بازگشت به عکس بزرگ، بدون سایهٔ سیاه سنگین) ---------- */
+#loadingScreen {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s ease;
+}
+#loadingScreen.show { opacity: 1; pointer-events: auto; }
+.loading-portal {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: 0 20px calc(7vh + env(safe-area-inset-bottom, 0px));
+  background: none; border: none; border-radius: 0; box-shadow: none;
+}
+/* تصویر بخش، تمام صفحه است — مثل قبل، بزرگ و لذت‌بخش */
+.loading-portal-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border-radius: 0; box-shadow: none;
+  background-color: #16262F;
+  background-size: cover; background-position: center;
+  filter: brightness(1.09) saturate(1.05);
+}
+/* فقط یک سایهٔ ملایمِ پایین صفحه برای خوانایی متن — نه سایهٔ سیاهٔ تمام‌صفحه */
+.loading-portal-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,12,16,.6) 0%, rgba(8,12,16,.16) 26%, rgba(8,12,16,0) 55%);
+}
+.loading-text { position: relative; z-index: 2; font-size: 21px; text-shadow: 0 2px 12px rgba(0,0,0,.92), 0 0 22px rgba(255,226,150,.6); }
+.loading-bar-container { position: relative; z-index: 2; margin-top: 12px; width: min(80vw, 430px); height: 10px; background: rgba(10,16,20,.55); border: 1px solid rgba(255,244,210,.55); }
+.loading-bar { background: linear-gradient(270deg, #F6DE8C, #FFE9A8); }
+@media (max-width: 380px) { .loading-text { font-size: 18px; } }
+
+/* ☀️ لودینگ در تم سفید: تصویر تمام‌صفحه + متن تیرهٔ خوانا */
+body.style-light #loadingScreen { background: transparent; }
+body.style-light #loadingScreen .loading-portal { background: none; border: none; box-shadow: none; }
+body.style-light #loadingScreen .loading-portal-img { background-color: #EAF1F9; filter: none; }
+body.style-light #loadingScreen .loading-portal-img::after { background: linear-gradient(to top, rgba(240,246,252,.55), rgba(240,246,252,.14) 30%, rgba(240,246,252,0) 60%); }
+body.style-light #loadingScreen .loading-text { color: #0F2131; text-shadow: 0 2px 10px rgba(255,255,255,.92); }
+body.style-light #loadingScreen .loading-bar-container { background: rgba(255,255,255,.66); border-color: rgba(30,70,110,.42); }
+body.style-light #loadingScreen .loading-bar { background: linear-gradient(270deg, #D9A03A, #F0C05A); }
+
+/* ---------- ۳) هدر بازیکن v162 (طبق طراحی کاربر) ----------
+   کنار نوار بازیکن فقط «سطح»؛ دکمه‌ها ردیف پایین؛ زیرشان طلا و الماس با (+) */
+.player-header {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+  padding: 8px 12px 8px;
+  background: linear-gradient(180deg, rgba(34, 58, 82, .97), rgba(17, 31, 46, .98));
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line-soft);
+  box-shadow: 0 6px 18px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.player-profile {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  cursor: pointer; padding: 2px; border-radius: 12px; margin: 0 auto;
+}
+.player-profile:hover { background: rgba(214, 174, 87, .10); }
+.profile-avatar { width: 42px; height: 42px; }
+.level-badge {
+  font-size: 14.5px; padding: 4px 14px;
+  background: linear-gradient(180deg, #F6E2A0, #D6AE57 55%, #B8860B);
+  border: 1px solid rgba(255, 246, 216, .65);
+  border-radius: 11px; color: #241703; font-weight: bold;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 8px rgba(0,0,0,.4), 0 0 14px rgba(240,214,142,.35);
+}
+.header-tools {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  flex-wrap: wrap;
+}
+.header-tools .btn-inv { width: 36px; height: 36px; font-size: 18px; border-radius: 10px; }
+.header-tools .btn-inv img { width: 22px; height: 22px; }
+/* دکمهٔ «نمایش منابع» — حالت فعال طلایی می‌درخشد */
+#resToggleBtn.on {
+  background: linear-gradient(180deg, #F0D68E, #C79A45);
+  color: #241703; border-color: #FFF6D8;
+  box-shadow: 0 0 14px rgba(240, 214, 142, .55), inset 0 1px 0 rgba(255,255,255,.6);
+}
+body.style-light .header-tools .btn-inv { background: #FFFFFF; border-color: var(--gold-line); color: #1B2A36; }
+body.style-light #resToggleBtn.on { background: linear-gradient(180deg, #F0C05A, #D9A03A); color: #2B1A00; border-color: #D9A03A; }
+
+/* ---------- ۴) نوار منابع: طلا و الماس همیشه + بقیه با دکمه ---------- */
+.resource-bar { justify-content: center; }
+.res-extra { display: none !important; }
+body.show-res .res-extra { display: flex !important; }
+body.show-res .resource-bar { flex-wrap: wrap; justify-content: center; overflow-x: hidden; padding-bottom: 6px; }
+body.style-light .res-extra { }
+
+/* ✅ v164 (بازگردانی طبق درخواست کاربر): خط «نام فرمانده» در هدر نمایش داده می‌شود */
+
+/* ---------- ۵) جبران ارتفاع هدر جدید برای نقشه ---------- */
+.map { width: min(100%, max(220px, calc(100dvh - 254px))); }
+
+/* ---------- ۶) ریسپانسیو هدر جدید ---------- */
+@media (max-width: 380px) {
+  .player-header { padding: 6px 8px 6px; gap: 5px; }
+  .profile-avatar { width: 38px; height: 38px; }
+  .level-badge { font-size: 13px; padding: 3px 10px; }
+  .header-tools .btn-inv { width: 33px; height: 33px; font-size: 16px; }
+  .res-item { padding: 3px 7px 3px 5px; font-size: 11.5px; }
+  .map { width: min(100%, max(200px, calc(100dvh - 250px))); }
+}
+
+/* ---------- ۷) نورپردازی قوی‌تر برای چرخهٔ شب/روز (v162) ----------
+   قواعد theme-day/theme-night با اختصاصیت بالاتر، روشن‌سازی‌های بالا را
+   باطل می‌کردند؛ این نسخهٔ نهایی با همان اختصاصیت و در انتهای فایل اعمال می‌شود. */
+body.theme-day .map::before { filter: saturate(1.12) brightness(1.25); }
+body.theme-day .map-light {
+  background:
+    radial-gradient(52% 42% at var(--sun1-x, 50%) var(--sun1-y, 32%), rgba(255,226,154,.40), transparent 74%),
+    radial-gradient(44% 36% at var(--sun2-x, 74%) var(--sun2-y, 62%), rgba(255,196,96,.26), transparent 76%),
+    radial-gradient(60% 48% at 50% 55%, rgba(255,240,200,.12), transparent 78%);
+  box-shadow: inset 0 0 44px rgba(255,214,130,.30), inset 0 0 0 1px rgba(255,226,160,.16);
+}
+body.theme-day .map-ambient {
+  background:
+    radial-gradient(44% 34% at 48% 38%, rgba(255,208,120,.26), transparent 70%),
+    radial-gradient(30% 24% at 22% 56%, rgba(255,190,90,.20), transparent 72%),
+    radial-gradient(34% 28% at 76% 48%, rgba(255,226,160,.18), transparent 72%),
+    radial-gradient(26% 22% at 42% 70%, rgba(255,196,96,.17), transparent 72%);
+}
+body.theme-day .fx-glow { background: radial-gradient(circle, rgba(255,206,120,.36) 0%, rgba(255,196,96,.15) 40%, transparent 72%); }
+/* شب هم مرئی‌تر می‌شود (قبلاً ۰٫۷۹–۰٫۸۶ روشنی بود) */
+body.theme-night .map::before { filter: brightness(.95) saturate(.88) contrast(1.02) hue-rotate(-6deg); }
+body.theme-night .map::after {
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(1, 4, 10, .42) 100%),
+    linear-gradient(180deg, rgba(2, 6, 16, .30), rgba(2, 6, 16, .08) 34%, rgba(2, 6, 16, .13) 70%, rgba(1, 4, 10, .36));
+}
+body.theme-night .building {
+  filter: brightness(.90) saturate(.90) contrast(1.02) drop-shadow(0 0 6px rgba(8,14,26,.45)) drop-shadow(0 7px 10px rgba(0,0,0,.65));
+}
+
+/* ============================================================
+   ✨ v164 — هدر یک‌ردیفی + نورپردازی ملایم (دقیقاً طبق درخواست کاربر)
+   این بلوک آخر فایل است؛ فقط ظاهرِ هدر و افکت‌های نور تغییر می‌کند
+   و هیچ منطق یا عدد اقتصادی بازی دست‌نخورده باقی می‌ماند.
+   ============================================================ */
+
+/* ---------- ۱) هدر بازیکن: یک ردیف واحد و وسط‌چین ----------
+   ترتیب از راست به چپ (RTL): آواتار ← «نام فرمانده» ← «سطح»
+   دکمه‌های عملیات (تنظیمات/تاج/صندوق لول‌آپ/نمایش منابع) سمت چپِ هدر */
+.player-header {
+  display: flex; flex-direction: row; align-items: center;
+  justify-content: space-between; gap: 8px;
+  padding: 7px 10px;
+}
+.profile-info {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px;
+}
+.player-profile { margin: 0; padding: 2px; }
+.profile-avatar { flex-shrink: 0; }
+.commander-name {
+  display: block; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.level-badge { cursor: pointer; flex-shrink: 0; }
+.header-tools { flex: 0 0 auto; flex-wrap: nowrap; gap: 7px; }
+
+/* بازگرداندن پدینگ‌های طراحی‌شدهٔ قبلی در تبلت/لندسکیپ */
+@media (min-width: 768px) { .player-header { padding: 9px 22px; } }
+@media (max-height: 560px) and (orientation: landscape) { .player-header { padding: 4px 10px; } }
+
+/* صفحه‌های بسیار باریک: همهٔ اجزا یک‌ردیفی می‌مانند، فقط کوچک‌تر می‌شوند */
+@media (max-width: 360px) {
+  .profile-info { gap: 5px; }
+  .profile-avatar { width: 34px; height: 34px; }
+  .commander-name { font-size: 11.5px; }
+  .level-badge { font-size: 12px; padding: 2px 8px; }
+  .header-tools { gap: 5px; }
+  .header-tools .btn-inv { width: 30px; height: 30px; }
+}
+
+/* ---------- ۲) عمق سه‌بعدی ملایم برای پنل‌ها و کارت‌ها ----------
+   فقط یک «سایهٔ تماسی» نزدیک اضافه می‌شود؛ hover/حالت‌های خاص
+   با اختصاصیت بالاتر، دست‌نخورده باقی می‌مانند. */
+:root {
+  --shadow-panel: 0 10px 30px rgba(0, 0, 0, .55), 0 3px 8px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+.craft-item, .unit-card, .shop-card, .mission-card, .crate-card, .profile-card, .msg-card {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .38), 0 2px 5px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+/* ---------- ۳) درخشش طلایی ملایم: نوار منابع و دکمه‌های اصلی ----------
+   دقیقاً همان مقدار درخواست‌شده: 0 0 15px rgba(255, 215, 0, 0.3)
+   لایه‌های سایهٔ فعلی هر دکمه حفظ شده و درخشش به آن‌ها اضافه شده است؛
+   حالت‌های hover/active/disabled (اختصاصیت بالاتر) تغییری نمی‌کنند. */
+.resource-bar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 4px 12px rgba(0, 0, 0, .35), 0 0 15px rgba(255, 215, 0, 0.3);
+}
+.btn-action, .btn-craft, .btn-recruit {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 3px 0 rgba(0, 0, 0, .35), 0 8px 16px rgba(0, 0, 0, .42), 0 0 15px rgba(255, 215, 0, 0.3);
+}
+.btn-upgrade, .btn-buy, .btn-confirm, .btn-rematch, .mission-claim {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 3px 0 rgba(0, 0, 0, .35), 0 8px 16px rgba(0, 0, 0, .4), 0 0 15px rgba(255, 215, 0, 0.3);
+}
+.btn-fight {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 3px 0 rgba(0, 0, 0, .35), 0 8px 16px rgba(0, 0, 0, .4), 0 0 15px rgba(255, 215, 0, 0.3);
+}
+/* ============================================================
+   🎓 INTRO SLIDER (v165) — آموزش اسلایدیِ اولین ورود
+   ------------------------------------------------------------
+   • لایهٔ تمام‌صفحه با پس‌زمینهٔ تاریک، بالای همهٔ لایه‌های بازی
+   • هر اسلاید: آیکون بزرگ + عنوان کوتاه + متن حداکثر ۲ خط
+   • دکمهٔ «بعدی» ۲ ثانیه غیرفعال است (کلاس wait) و بعد فعال می‌شود
+   • اسلاید آخر: دکمهٔ «شروع بازی» → بستن لایه
+   • کد مربوطه فقط در ui.js است؛ کلید LocalStorage: tutorial_seen
+   • انیمیشن: فقط یک محو‌شدن سادهٔ ۰٫۲ ثانیه‌ای — بدون انیمیشن پیچیده
+   ============================================================ */
+#tsl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 8, 14, 0.94);
+  direction: rtl;
+  font-family: var(--font-persian, Tahoma, sans-serif);
+  padding: 16px;
+}
+#tsl-overlay .tsl-card {
+  width: min(92vw, 430px);
+  background: linear-gradient(180deg, #1B3348, #12212E);
+  border: 2px solid #d4af37;
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 175, 55, 0.25);
+  padding: 26px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+#tsl-overlay .tsl-icon {
+  font-size: 64px;
+  line-height: 1.25;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+#tsl-overlay .tsl-title {
+  margin-top: 12px;
+  font-size: clamp(17px, 5.2vw, 20px);
+  font-weight: bold;
+  color: #f5c66b;
+  line-height: 1.5;
+}
+#tsl-overlay .tsl-text {
+  margin-top: 8px;
+  font-size: clamp(13px, 3.9vw, 14.5px);
+  line-height: 1.9;
+  color: #d9e2ea;
+}
+#tsl-overlay .tsl-btn {
+  margin-top: 18px;
+  width: 100%;
+  background: linear-gradient(180deg, #ffd873, #d9a03a);
+  color: #2b1a00;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: clamp(14px, 4.5vw, 16px);
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+#tsl-overlay .tsl-btn:active { transform: scale(0.97); }
+#tsl-overlay .tsl-btn.wait { opacity: 0.35; cursor: default; }
+@keyframes tslIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#tsl-overlay .tsl-card.tsl-anim { animation: tslIn 0.22s ease; }
+
+/* ============================================================
+   ✅ ساختمان‌های روشن‌تر در روز — قانون اضافهٔ خودِ کاربر (عیناً حفظ شد)
+   ============================================================ */
+body.theme-day .building:not(.wall) {
+  filter: brightness(1.3) saturate(1.3) contrast(1.08)
+          drop-shadow(0 4px 6px rgba(0,0,0,.4)) !important;
+}

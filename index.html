@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1723">
+<meta name="description" content="نبرد سلاطین - بازی استراتژیک آنلاین">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>نبرد سلاطین | BATTLE OF KINGS</title>
+
+<script>
+/* ⚡ حالت سبک (موبایل‌های ضعیف) — v162:
+   اگر دستگاه ضعیف باشد یا کاربر از تنظیمات فعال کرده باشد، کلاس lite
+   روی <html> می‌نشیند و جلوه‌های سنگین (بلور شیشه‌ای، انیمیشن‌های بی‌پایان،
+   سایه‌های لایه‌لایه) خاموش می‌شوند تا بازی روی گوشی‌های ضعیف روان بماند.
+   ✅ v162: «۴ هسته CPU» به‌تنهایی حالت سبک را فعال نمی‌کند (روی لپ‌تاپ‌های
+   خوب هم ۴ هسته هست!) — فقط گوشی لمسی با هسته‌های کم، رم ≤۲GB یا اندروید قدیمی. */
+(function () {
+  try {
+    var manual = null;
+    try { manual = localStorage.getItem('bok_lite'); } catch (e) {}
+    var low = false;
+    try {
+      var coarse = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+      if (coarse && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) low = true;
+    } catch (e) {}
+    try { if (navigator.deviceMemory && navigator.deviceMemory <= 2) low = true; } catch (e) {}
+    try {
+      var m = navigator.userAgent.match(/Android\s+(\d+)/);
+      if (m && parseInt(m[1], 10) <= 9) low = true;
+    } catch (e) {}
+    var on = (manual === '1') ? true : (manual === '0') ? false : low;
+    if (on) document.documentElement.classList.add('lite');
+  } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=168">
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splashScreen">
+  <div class="splash-loading-container">
+    <div class="splash-loading-text">در حال آماده‌سازی پادشاهی...</div>
+    <div class="splash-loading-bar-wrap">
+      <div class="splash-loading-bar">
+        <div class="splash-loading-fill"></div>
+      </div>
+      <img src="ghost/taj_for_splash.png" class="splash-crown" alt="تاج" onerror="this.style.display='none'">
+    </div>
+  </div>
+</div>
+
+<audio id="bg-music" src="battle_music.mp3" loop></audio>
+
+<!-- Brand -->
+<header class="brand">
+  <div class="en">BATTLE OF KINGS</div>
+  <div class="fa">نبرد سلاطین</div>
+</header>
+
+<!-- 👤 Player Header (v164) — طبق دقیق طراحی کاربر:
+     یک ردیف واحد و وسط‌چین در هدر؛ ترتیب از راست به چپ:
+     ۱) تصویر پروفایل (آواتار)  ۲) «نام فرمانده: ...»  ۳) «سطح ...»
+     دکمه‌های عملیات (تنظیمات، تاج، صندوق لول‌آپ و دکمهٔ نمایش منابع)
+     به لبهٔ چپِ هدر منتقل شدند تا با اطلاعات پروفایل شلوغ نشوند. -->
+<header class="player-header">
+  <div class="profile-info">
+    <div class="player-profile" onclick="openProfileShop()" role="button" tabindex="0" aria-label="پروفایل فرمانده">
+      <img src="ghost/castle.png" id="main-profile-avatar" class="profile-avatar" alt="فرمانده">
+    </div>
+    <div class="commander-name">نام فرمانده: آرش</div>
+    <div class="level-badge" onclick="openProfileShop()" role="button" tabindex="0" aria-label="پروفایل فرمانده">سطح <span id="player-level">1</span></div>
+  </div>
+  <div class="header-tools">
+    <button type="button" class="btn-inv" onclick="openSettingsModal()" title="تنظیمات" aria-label="تنظیمات">
+      <img src="ghost/setting.png" style="width:24px; height:24px; object-fit:contain;" alt="⚙️" onerror="this.onerror=null;this.parentNode.textContent='⚙️'">
+    </button>
+
+    <button type="button" class="btn-inv" onclick="openRoyalEconomy()" title="اقتصاد سلطنتی — ROYAL ECONOMY" aria-label="اقتصاد سلطنتی">👑</button>
+
+    <button type="button" class="btn-inv" id="level-chest-btn" style="display:none;" onclick="openLevelChest()" title="صندوق لول‌آپ" aria-label="صندوق لول‌آپ">
+      <img src="ghost/chest_for_upg_player.png" class="chest-icon" style="width:28px;height:28px;object-fit:contain;" alt="" onerror="this.onerror=null;this.src='ghost/chest1.png'"> <span class="badge">0</span>
+    </button>
+
+    <button type="button" class="btn-inv" id="resToggleBtn" onclick="toggleResBar()" title="نمایش / پنهان‌کردن منابع" aria-label="نمایش منابع">🧺</button>
+  </div>
+</header>
+
+<!-- XP Bar -->
+<div class="xp-bar-container">
+  <div class="xp-bar-fill" id="xp-bar-fill"></div>
+  <div class="xp-bar-text" id="xp-bar-text">⭐ سطح ۱</div>
+</div>
+
+<!-- 💰 Resource Bar (v162): طلا و الماس همیشه + دکمهٔ خرید (+)؛
+     بقیهٔ منابع با دکمهٔ «نمایش منابع» کنار طلا و الماس ظاهر می‌شوند -->
+<div class="resource-bar">
+  <div class="res-item">
+    <img src="ghost/coin.jpg" alt="طلا" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">
+    <span id="ui-gold">0</span>
+    <button class="btn-plus" onclick="openShopPaidTab()">+</button>
+  </div>
+  <div class="res-item">
+    <img src="ghost/ic_dimond.png" alt="الماس" style="width:20px;height:20px;object-fit:contain;">
+    <span id="ui-diamond">0</span>
+    <button class="btn-plus" onclick="openShopPaidTab()">+</button>
+  </div>
+  <div class="res-item res-extra" style="border-color: #00e5ff; background: rgba(0,229,255,0.1);">
+    <img src="ghost/cristal.png" alt="کریستال" style="width:20px;height:20px;object-fit:contain;">
+    <span id="ui-crystal" style="color: #00e5ff; font-weight:bold;">0</span>
+  </div>
+  <div class="res-item res-mini res-extra" title="چوب" aria-label="چوب">
+    <img src="ghost/ic_wood.png" alt="چوب" onerror="this.onerror=null;this.replaceWith('🪵')">
+    <span id="ui-wood">0</span>
+  </div>
+  <div class="res-item res-mini res-extra" title="آذوقه" aria-label="آذوقه">
+    <img src="ghost/ic_food.png" alt="آذوقه" onerror="this.onerror=null;this.replaceWith('🌾')">
+    <span id="ui-azooghe">0</span>
+  </div>
+  <div class="res-item res-mini res-extra" title="سنگ" aria-label="سنگ">
+    <img src="ghost/ic_ston.png" alt="سنگ" onerror="this.onerror=null;this.replaceWith('🪨')">
+    <span id="ui-stone">0</span>
+  </div>
+  <div class="res-item res-mini res-extra" title="آهن" aria-label="آهن">
+    <img src="ghost/ic_iron.png" alt="آهن" onerror="this.onerror=null;this.replaceWith('⛓️')">
+    <span id="ui-iron">0</span>
+  </div>
+  <div class="res-item res-mini res-extra" title="زغال" aria-label="زغال">
+    <img src="ghost/ic_cool.png" alt="زغال" onerror="this.onerror=null;this.replaceWith('⚫')">
+    <span id="ui-coal">0</span>
+  </div>
+</div>
+
+<!-- 🗺️ Game Map -->
+<main class="stage">
+  <div class="map" id="gameMap">
+    <div class="map-light" aria-hidden="true"></div>
+    <div class="map-ambient" aria-hidden="true">
+      <span class="fx fx-smoke fx-smoke-1"></span>
+      <span class="fx fx-smoke fx-smoke-2"></span>
+      <span class="fx fx-fireflies"></span>
+      <span class="fx fx-glow fx-glow-1"></span>
+      <span class="fx fx-glow fx-glow-2"></span>
+    </div>
+    <div class="map-frame" aria-hidden="true"></div>
+    <!-- ✨ نیروی جادویی پیچان که روی ساختمان‌ها و نقشه رد می‌شود -->
+    <div class="map-magic-wind" id="mapMagicWind" aria-hidden="true">
+      <span class="wind-orb wind-orb--1"></span>
+      <span class="wind-orb wind-orb--2"></span>
+      <span class="wind-orb wind-orb--3"></span>
+    </div>
+    <img src="ghost/castle.png" class="building castle" data-type="castle" alt="قلعه" loading="lazy">
+    <img src="ghost/farm.png" class="building farm" data-type="farm" alt="مزرعه" loading="lazy">
+    <img src="ghost/main.png" class="building mine" data-type="mine" alt="معدن" loading="lazy">
+    <img src="ghost/adam.png" class="building barracks" data-type="barracks" alt="سربازخانه" loading="lazy">
+    <img src="ghost/ghost.png" class="building academy" data-type="academy" alt="معبد" loading="lazy">
+    <img src="ghost/wood.png" class="building lumber" data-type="lumber" alt="چوب‌بری" loading="lazy">
+    <img src="ghost/bimarestan.png" class="building hospital" data-type="hospital" alt="بیمارستان" loading="lazy">
+    <img src="ghost/iron.png" class="building smith" data-type="smith" alt="آهنگری" loading="lazy">
+    <img src="ghost/tower.png" class="building watchtower" data-type="watchtower" alt="برج مراقبت" loading="lazy">
+  </div>
+</main>
+
+<!-- محفظه پیشنهاد ویژه (زیر مپ) -->
+<div id="fomoOfferContainer" style="display:none"></div>
+<div id="specialOfferContainer" style="display:none; width:100%; text-align:center; padding: 10px; z-index: 50;"></div>
+
+<!-- Nav -->
+<nav class="nav">
+  <button type="button" class="active" data-nav="نبرد" data-icon="⚔️" data-bg="ghost/bg_war.png"><span class="nicon">⚔️</span>نبرد</button>
+  <button type="button" data-nav="برترین‌ها" data-icon="🏆" data-bg="ghost/bg_ranking.png"><span class="nicon">🏆</span>برترین‌ها</button>
+  <button type="button" data-nav="فروشگاه" data-icon="🛒" data-bg="ghost/bg_shop.png"><span class="nicon">🛒</span>فروشگاه</button>
+  <button type="button" data-nav="اتحاد" data-icon="🤝" data-bg="ghost/bg_alliance.png"><span class="nicon">🤝</span>اتحاد</button>
+</nav>
+
+<!-- 🌅 لودینگ بخش‌ها (v162) — تصویر بخش «تمام‌صفحه» مثل قبل: کل صفحه با
+     تصویر زیبای همان بخش پر می‌شود تا بازیکن از لودینگ لذت ببرد؛ فقط یک سایهٔ
+     ملایم پایین برای خوانایی متن + نوار پیشرفت (جهت حرکت: از راست به چپ).
+     مدت لودینگ: LOADING_DURATION_MS در config.js (۲ ثانیه). -->
+<div id="loadingScreen" role="status" aria-label="در حال بارگذاری بخش">
+  <div class="loading-portal">
+    <div class="loading-portal-img" id="loadingPortalImg"></div>
+    <div class="loading-text">در حال ورود به پادشاهی...</div>
+    <div class="loading-bar-container"><div class="loading-bar" id="loadingBar"></div></div>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="full-modal" id="gameModal">
+  <div class="modal-header">
+    <div class="modal-img-container">
+      <img id="modal-img" class="modal-img" src="" alt="">
+      <div id="modal-icon" class="modal-icon"></div>
+    </div>
+    <h2 class="modal-title" id="modal-title">نام</h2>
+  </div>
+  <div class="modal-body"><div id="modal-content"></div></div>
+  <div class="modal-footer"><button type="button" class="btn-close-full" onclick="closeGameModal()">بستن صفحه</button></div>
+</div>
+
+<div class="full-modal" id="profileShopModal" style="background:radial-gradient(circle at 50% 10%,#1a2930,#0a1014 90%);">
+  <div class="modal-header"><h2 class="modal-title" style="padding-left:0;padding-right:15px;">فروشگاه پروفایل</h2></div>
+  <div class="modal-body"><div class="profile-grid" id="profile-list"></div></div>
+  <div class="modal-footer"><button type="button" class="btn-close-full" onclick="closeProfileShop()">بستن صفحه</button></div>
+</div>
+
+<div class="full-modal" id="missionsModal" style="background:radial-gradient(circle at 50% 10%,#1a2930,#0a1014 90%);">
+  <div class="modal-header"><h2 class="modal-title" style="padding-left:0;padding-right:15px;">📜 ماموریت‌ها</h2></div>
+  <div class="modal-body"><div id="missions-list" style="width:100%"></div></div>
+  <div class="modal-footer"><button type="button" class="btn-close-full" onclick="closeMissions()">بستن صفحه</button></div>
+</div>
+
+<div class="full-modal" id="royalEconomyModal" style="background:radial-gradient(circle at 50% 10%,#0d1a28,#060b12 90%);">
+  <div class="modal-header"><h2 class="modal-title" style="padding-left:0;padding-right:15px;">👑 ROYAL ECONOMY | دفتر اقتصاد سلطنتی</h2></div>
+  <div class="modal-body"><div id="royal-economy-body" style="width:100%"></div></div>
+  <div class="modal-footer"><button type="button" class="btn-close-full" onclick="closeRoyalEconomy()">بستن صفحه</button></div>
+</div>
+
+<div id="quantityModal">
+  <div class="qty-box">
+    <div class="qty-title" id="qty-title">ساخت آیتم</div>
+    <div class="qty-grid" id="qty-grid"></div>
+    <div class="qty-details" id="qty-details"></div>
+    <div class="qty-actions">
+      <button type="button" class="btn-confirm" id="qty-confirm-btn" onclick="confirmCraft()">تایید</button>
+      <button type="button" class="btn-cancel" onclick="closeQuantityModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<div id="inventoryModal">
+  <div class="inv-box">
+    <div class="inv-title">انبار</div>
+    <div class="inv-grid" id="inv-grid"></div>
+    <div class="inv-actions">
+      <button type="button" class="btn-close-inv" onclick="closeInventory()">بستن</button>
+    </div>
+  </div>
+</div>
+
+<div id="speedupModal" style="display:none; position:fixed; inset:0; z-index:4000; background:rgba(0,0,0,0.85); backdrop-filter:blur(5px); align-items:center; justify-content:center;">
+  <div style="background:#1a252b; border:2px solid var(--gold); border-radius:15px; padding:20px; width:90%; max-width:350px; box-shadow:0 10px 30px rgba(0,0,0,0.8);">
+    <div style="font-family:var(--font-persian); font-size:22px; color:var(--gold); text-align:center; margin-bottom:15px; display:flex; align-items:center; justify-content:center; gap:8px;">
+      <img src="ghost/ic_timer.png" style="width:26px;height:26px;object-fit:contain;" alt="" onerror="this.style.display='none'">
+      <span>انتخاب آیتم تسریع</span>
+    </div>
+    <div id="speedup-modal-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:15px;"></div>
+    <button type="button" onclick="closeSpeedupModal()" style="background:#a84b4b; color:#fff; border:none; border-radius:8px; padding:10px; font-family:inherit; font-weight:bold; font-size:14px; cursor:pointer; width:100%;">انصراف</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- Scripts -->
+<script src="config.js?v=168"></script>
+<script src="state.js?v=168"></script>
+<script src="helpers.js?v=168"></script>
+<script src="buildings.js?v=168"></script>
+<script src="peace.js?v=168"></script>
+<script src="battle.js?v=168"></script>
+<script src="ui.js?v=168"></script>
+<script src="main.js?v=168"></script>
+
+</body>
+</html>
