@@ -450,6 +450,11 @@ function claimMission(tier) {
       for (const key of Object.keys(reward)) reward[key] = Math.floor(_uiNum(reward[key], 0) * TIER_MULT);
     }
 
+    // ✅ FIX: XP باید با addXPCore (بدون side-effect) داخل transaction اعمال شود
+    // و commitXPSideEffects فقط بعد از commit موفق صدا زده شود (همان الگوی resolveBattle).
+    // قبلاً addXP داخل transaction صدا زده می‌شد که commitXPSideEffects (toast، صدا،
+    // maybeDay1GoldKeys و scheduling دیالوگ) را حتی در صورت rollback اجرا می‌کرد.
+    let _xpRes = { boosted: 0, gained: 0, level: (typeof state !== 'undefined') ? _uiInt(state.player_level, 1) : 1 };
     try {
       transaction(() => {
         claimStore[tier] = true;
@@ -460,7 +465,7 @@ function claimMission(tier) {
           state.specialOffer.nextOfferTime = _nm.getTime();
         }
         for (const key of Object.keys(reward)) {
-          if (key === 'xp') { addXP(reward[key]); continue; }
+          if (key === 'xp') { _xpRes = (typeof addXPCore === 'function') ? addXPCore(reward[key]) : _xpRes; continue; }
           if (['gold','wood','azooghe','stone','iron','coal','diamond','crystal'].includes(key)) {
             state[key] = _uiNum(state[key],0) + reward[key];
           } else {
@@ -470,6 +475,9 @@ function claimMission(tier) {
         }
       });
     } catch(e) { showToast('خطا در دریافت جایزه!', 'error'); return; }
+
+    // ✅ side-effects XP فقط پس از commit موفق تراکنش
+    if (_xpRes && _xpRes.gained > 0 && typeof commitXPSideEffects === 'function') commitXPSideEffects(_xpRes);
 
     updateUI(); saveGame(); renderMissions();
     // 🎉 صفحهٔ جشن: انفجار نور، باران سکه و الماس، فهرست جایزه‌ها و دکمهٔ تایید

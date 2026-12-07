@@ -829,7 +829,21 @@ function finishUpgrade() {
     up._failCount = (up._failCount || 0) + 1;
     if (up._failCount < 5) return;
     // بعد از ۵ شکست پیاپی: ارتقا بدون تراکنش تمام می‌شود تا بازیکن برای همیشه گیر نکند
-    try { state.buildings[up.type] = newLevel; state.upgrade = null; saveGame(); showToast('⚠️ ارتقا با یک خطای داخلی تمام شد؛ ساختمان ارتقا یافت.', 'error'); } catch (e2) {}
+    try {
+      state.buildings[up.type] = newLevel; state.upgrade = null;
+      // ✅ FIX: پاداش کتاب جادویی (معبد) و XP هم در مسیر اضطراری اعمال می‌شوند
+      if (up.type === 'academy') {
+        if (!_isPlainObj(state.inventory)) state.inventory = {};
+        const _br = (typeof ACADEMY_BOOK_REWARD !== 'undefined' && ACADEMY_BOOK_REWARD) ? ACADEMY_BOOK_REWARD : { low: 2, mid: 3, high: 4, midFrom: 11, highFrom: 21 };
+        const _booksReward = newLevel >= _br.highFrom ? _br.high : (newLevel >= _br.midFrom ? _br.mid : _br.low);
+        state.inventory.magicBook = _bNum(state.inventory.magicBook, 0) + _booksReward;
+      }
+      saveGame();
+      const _upgradeXp = 15 + newLevel;
+      try { if (typeof addXP === 'function') addXP(_upgradeXp); } catch (e3) {}
+      try { if (typeof missionAdd === 'function') { missionAdd('upgrade1'); missionAdd('upgrade10'); } } catch (e3) {}
+      showToast('⚠️ ارتقا با یک خطای داخلی تمام شد؛ ساختمان ارتقا یافت.', 'error');
+    } catch (e2) {}
     return;
   }
   if (up.type === 'academy') showToast(`📖 ${toFa(booksReward)} کتاب جادویی از معبد دریافت کردی!`);

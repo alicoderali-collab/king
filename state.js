@@ -487,7 +487,9 @@ function sanitizeState() {
           else if (uv > 99999) b.units[uk] = 99999;
         }
         if (typeof b.resolved !== 'boolean') b.resolved = false;
-        if (typeof b.win !== 'boolean') b.win = b.playerPowerAtStart >= b.enemyPowerAtStart;
+        // ✅ FIX: قبلاً در صورت غیر-بولین بودن b.win، برنده بر اساس مقایسهٔ قدرت مشخص می‌شد
+        // که با منطق تصادفی startBattle هم‌راستا نبود. اکنون خط override حذف شد؛
+        // resolveBattle خودش fallback تصادفی را اعمال می‌کند (همان الگوی startBattle).
         if (typeof b.lastLogTime !== 'number' || !isFinite(b.lastLogTime)) b.lastLogTime = 0;
       }
     }

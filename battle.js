@@ -498,7 +498,7 @@ function startBattle(enemyIndex) {
 
     // 🧪 BALANCE: کسر آذوقه اعزام — دقیقاً بر اساس تعداد انتخاب واقعی
     const _dispatched = _selCount;
-    const _foodPerUnit = (typeof ARMY_FOOD_PER_UNIT === 'number' && isFinite(ARMY_FOOD_PER_UNIT)) ? ARMY_FOOD_PER_UNIT : 2;
+    const _foodPerUnit = (typeof ARMY_FOOD_PER_UNIT === 'number' && isFinite(ARMY_FOOD_PER_UNIT) && ARMY_FOOD_PER_UNIT > 0) ? ARMY_FOOD_PER_UNIT : 5;
     const foodCost = Math.max(0, _dispatched * _foodPerUnit);
     if (_btNum(state.azooghe, 0) < foodCost) {
       showToast(`🌾 آذوقه کافی برای اعزام نداری! لازم: ${toFa(foodCost)} — موجودی: ${toFa(_btNum(state.azooghe, 0))}`, 'error');
